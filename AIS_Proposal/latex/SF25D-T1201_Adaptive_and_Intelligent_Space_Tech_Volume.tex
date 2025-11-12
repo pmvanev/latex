@@ -1,0 +1,802 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=60pt,footskip=70pt,bottom=1.85in]{geometry}
+\usepackage{times} % Times New Roman font
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{lastpage}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{helvet} % Helvetica as substitute for Calibri (similar sans-serif)
+
+% Configure caption format for figures: 9pt sans-serif font with bold label
+\DeclareCaptionFormat{figurecaption}{{\sffamily\fontsize{9}{11}\selectfont\textbf{#1#2}#3}}
+\captionsetup[figure]{format=figurecaption}
+
+% Configure caption format for tables: 10pt font with bold label only
+\DeclareCaptionFormat{tablecaption}{\fontsize{10}{12}\selectfont\textbf{#1#2}#3}
+\captionsetup[table]{format=tablecaption}
+
+% Configure tighter spacing for itemize lists
+\setlist[itemize]{itemsep=0.25em, parsep=0pt, topsep=0.5em}
+
+% Define gray color for headers and footers
+\definecolor{headerfootergray}{gray}{0.5}
+
+% Define light blue color for table headers
+\definecolor{lightblue}{RGB}{173,200,230}
+
+% Configure fancy headers and footers
+\pagestyle{fancy}
+\fancyhf{} % Clear all header and footer fields
+
+% Header configuration (all pages including first page)
+\fancyhead[L]{\normalsize Proposal Number SF25D-T12-1-???\\Topic Number SF25D-1201}
+\fancyhead[R]{\includegraphics[width=0.30\textwidth]{images/logo-intaptai-2.png}\hspace{0.25cm}\raisebox{-0.125cm}{\includegraphics[height=1cm]{images/unm_cosmiac.jpg}}}
+
+% Footer configuration for first page
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \fancyhead[L]{\normalsize Proposal Number SF25D-T1201-374\\Topic Number SF25D-1201}
+    \fancyhead[R]{\includegraphics[width=0.30\textwidth]{images/logo-intaptai-2.png}\hspace{0.25cm}\raisebox{-0.15cm}{\includegraphics[height=1cm]{images/unm_cosmiac.jpg}}}
+    \fancyfoot[C]{\parbox{\textwidth}{\fontsize{8}{10}\selectfont\itshape\justifying\noindent This proposal includes data that must not be disclosed outside the Government and must not be duplicated, used, or disclosed-in whole or in part-for any purpose other than to evaluate this proposal. If, however, a contract is awarded to this proposer as a result of-or in connection with-the submission of this data, the Government has the right to duplicate, use, or disclose the data to the extent provided in the resulting contract. This restriction does not limit the Government's right to use information contained in this data if it is obtained from another source without restriction.\par\vspace{1em}\centering\normalsize\upshape Page \thepage\ of \pageref{LastPage}}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Footer configuration for subsequent pages
+\fancyfoot[C]{\parbox{\textwidth}{\normalsize\itshape\justifying\noindent Use or disclosure of data contained on this page is subject to the restriction on the first page of this volume.\par\vspace{1em}\centering\upshape Page \thepage\ of \pageref{LastPage}}}
+
+% Remove header/footer rules
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+\thispagestyle{firstpage}
+\pagestyle{fancy}
+
+% Title
+\begin{center}
+\fontsize{11}{13}\selectfont\textbf{Volume 2: Technical Volume}
+
+\vspace{0.5em}
+
+\fontsize{11}{13}\selectfont\textbf{\textcolor{blue}{SPECTRA}: Sensor Processing at the Edge for Cognitive Threat Reconnaissance and Alert}
+\end{center}
+
+\section{Description of Proposed Phase I Technical Effort}
+
+In critical SDA scenarios such as persistent tracking, satellite change detection, and close approach, 
+operators need autonomous detection, onboard analytics, and real-time alerts 
+to maintain target custody and respond to threats decisively [14]. 
+Current ground-centric systems
+cannot achieve the rapid kill chain processing and reduced operator workload
+required for contested space operations [15,16]. In comms-denied or
+bandwidth-constrained conditions, custody gaps widen as spacecraft lose
+connectivity to ground support, forcing autonomous decisions with incomplete
+information [10,11]. These gaps undermine the USSF's ability to
+maintain rapid, confident threat awareness and response across LEO, GEO, XGEO,
+and cislunar domains [15,16,17].
+
+Our solution, depicted in Figure~\ref{fig:spectra-architecture}, addresses two critical
+operational challenges: the need for trusted
+autonomous decision-making when communications are degraded or denied, and the threat complexity and decision urgency faced by
+space operators managing diverse threats in real-time. This context
+allows us to analyze how onboard threat detection and identification can enable strategic,
+rapid, and autonomous threat response. To address these challenges, Interactive
+Aptitude LLC (IA) will partner with research institution COSMIAC (Configurable Space Microsystems Innovations and Applications Center) at the University of New Mexico to co-develop SPECTRA, a
+cross-modal architecture for onboard data exploitation and decision support,
+integrating three innovations:
+
+\begin{itemize}
+    \item \textbf{SPECTRA HPC-S (Onboard)}: Modular sensor-compute payload that performs detection, sensor fusion, classification, and track association, generating threat alerts autonomously without ground support.
+
+    \item \textbf{SPECTRA Edge DB (Onboard)}: Lightweight edge database that receives catalog updates with relevant, up-to-date SDA intelligence, enables onboard correlation and association without ground connectivity, and stores in-flight observations to sync back to ground database for SDA community dissemination.
+
+    \item \textbf{SPECTRA ModSim (Ground)}: Ground-based modeling and simulation framework that generates synthetic threat scenarios, trains AI/ML models, performs HIL testing, and validates system performance before uploading trained models to onboard systems.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{images/spectra_2.png}
+\caption{SPECTRA end-to-end system architecture for in-flight threat detection,
+multimodal fusion, and catalog-driven decision support across contested space
+operations, with sensor observations flowing into SPECTRA HPC-S for onboard
+processing, SPECTRA Edge DB providing onboard signal/threat-vector signatures and
+updated tracks for classification and track association.
+SPECTRA Ground Processing manages dissemination of events and threat database updates
+based on real time SDA intelligence.
+SPECTRA ModSim provides ground-based scenario
+simulation, AI model training, HIL testing, and synthetic threat signal
+generation, with trained models updated back to SPECTRA HPC-S to enhance edge
+threat detection.}
+\label{fig:spectra-architecture}
+\end{figure}
+
+Together, these capabilities form a cohesive solution to the USSF's
+challenge in AIS Focus Area 2 (Sensor Payloads): delivering advanced sensors
+with integrated processing for space domain awareness and persistent tracking
+across contested space operations.
+The ground processing element
+enables SDA community dissemination through pathways such as the UDL and SDA TAP
+Lab systems [18], ensuring threat intelligence and observations flow to mission
+operations and the broader SDA community.
+
+Our team brings deep technical and domain expertise to this effort. Dr. Vaccaro
+[1-3] led AI/ML development for DARPA's ACK/ARAKNID program, advancing real-time
+data fusion and explainable decision support with adaptive tempo modeling—key to
+trusted, scalable threat detection. IA brings electromagnetic warfare
+expertise through EMSO (Electromagnetic Spectrum Operations) and SIERO
+(Synchronized Intelligence for EMSO Rapid Orchestration), an advanced AI
+platform for many-vs-many wargaming scenarios with adaptive adversaries. This
+work operationalizes decades of EW threat knowledge from EWIRDB (the DoD's
+authoritative database of non-communications emitter parameters and threat
+intelligence), accelerates threat model generation and reprogramming cycles, and
+integrates Cognitive EW capabilities for autonomous threat perception and
+adaptive countermeasure optimization. IA also contributes to SDA community
+dissemination and threat intelligence fusion through integration with OmniCat (a
+multi-source threat fusion and track association engine) in the SDA TAP Lab
+Welder's Arc system. COSMIAC brings RF front-end design and integration
+expertise (PIGEON heritage)[5], edge ML threat detection prototyping [6,7],
+radiation test planning [9], FPGA acceleration [8], HIL bench capabilities, and
+operational AI/ML deployment experience through NEST (Neuralnet Evaluation
+System Testbed), a reference platform for bridging theoretical AI model
+development and practical field deployment with strict size, weight, and power
+constraints.
+
+Building on this foundation, our Phase I goal is to conduct an end-to-end
+feasibility assessment of the complete SPECTRA architecture using an RF
+instantiation as the demonstration pathway. This assessment will validate the
+feasibility of onboard edge processing (SPECTRA HPC-S), onboard catalog
+management and track association (SPECTRA Edge DB), ground-based model training
+and HIL testing (SPECTRA ModSim), and bidirectional ground-edge synchronization
+for SDA community dissemination. The RF-focused demonstration establishes
+performance baselines while the modality-agnostic plugin
+architecture ensures seamless expansion to SAR/EO/IR/HSI sensors
+without re-architecture. The feasibility study will assess the viability of
+onboard edge processing, catalog management, and HIL testing through literature
+review, technology trade studies, and targeted experimental validation on
+candidate hardware. 
+
+\section{Alignment with Topic Requirements}
+\label{sec:alignment-requirements}
+
+Our proposed SPECTRA system directly satisfies all technical, operational, and
+integration requirements outlined in AIS Focus Area 2 (Sensor Payloads).
+Table~\ref{tab:topic-requirements} demonstrates how the complete SPECTRA
+architecture addresses each
+stated requirement through integrated capabilities that enable autonomous threat
+detection, multimodal fusion, and persistent custody in contested space environments:
+
+\begin{longtable}{|p{0.40\textwidth}|p{0.52\textwidth}|}
+\caption{Alignment with AIS Focus Area 2 (Sensor Payloads) Requirements}
+\label{tab:topic-requirements} \\
+\hline
+\rowcolor{lightblue}
+\textbf{AIS Requirement} & \textbf{How SPECTRA Addresses It} \\
+\hline
+\endfirsthead
+\caption[]{(continued)} \\
+\hline
+\rowcolor{lightblue}
+\textbf{AIS Requirement} & \textbf{How SPECTRA Addresses It} \\
+\hline
+\endhead
+Integrated sensor-computing packages for persistent tracking &
+SPECTRA delivers integrated sensor-compute payload with onboard AI/ML algorithms that perform real-time fusion, detection, classification, and track association directly at the sensor. \\
+\hline
+Techniques for novel SDA collection and data fusion &
+SPECTRA introduces edge-based multi-modal fusion that enables selective downlinking of events rather than large volumes of raw data. \\
+\hline
+Higher fidelity persistent space object custody &
+SPECTRA Edge DB maintains onboard catalog slices synchronized with ground-based SDA intelligence, enabling continuous custody through maneuvers with sub-second latency in communications-denied environments. \\
+\hline
+Attribute in-space actions across multiple collection spectra (including visible, IR, RF, LiDAR) &
+SPECTRA HPC-S performs cross-spectral fusion and correlation to attribute in-space actions across multiple collection modalities. \\
+\hline
+Solutions for software-defined or reconfigurable payloads &
+SPECTRA enables rapid mission reconfiguration through software-defined sensor front-ends, feature extractors, and ML models, with secure over-the-air updates supporting dynamic adaptation without hardware modifications. \\
+\hline
+Techniques for improving satellite change detection and maneuver &
+SPECTRA's onboard track association continuously compares observed trajectories against predicted ephemerides, enabling real-time maneuver characterization. \\
+\hline
+\end{longtable}
+
+\section{Technical Approach}
+\label{sec:technical-approach}
+
+Phase I conducts feasibility assessments of SPECTRA's three-tier architecture
+using RF as the proof-of-concept pathway. This validates
+onboard edge processing (SPECTRA HPC-S), onboard catalog management (SPECTRA
+Edge DB), and ground-based model training and HIL testing (SPECTRA ModSim) while
+establishing performance baselines and maintaining a
+modality-agnostic plugin architecture for Phase II expansion.
+
+
+\subsection{SPECTRA HPC-S: Modular Sensor-Compute Payload}
+\label{sec:spectra-hpc-s}
+\noindent
+
+\textbf{Challenge:}
+Current space threat detection systems perform detection, fusion,
+classification, and track association on the ground, introducing unacceptable latency during
+time-critical maneuvers, forcing transmission of large raw data volumes, and
+rendering assets defenseless when communications are degraded or denied.
+
+\textbf{Degree of Innovation:}
+SPECTRA HPC-S shifts four traditionally ground-based processing stages—detection, fusion, classification, and track association—to in-flight edge processors, eliminating ground-based latency and enabling autonomous operation in comms-denied environments. Reconfigurability is achieved through a modular plugin architecture that allows new sensors to be added by implementing standardized interfaces rather than rebuilding the system. Phase I demonstrates this with RF sensors while establishing the foundation for Phase II expansion to additional modalities. COSMIAC's existing PIGEON/NEST platform (TRL5 GNSS threat detection) provides a foundation for RF front-end design, edge ML deployment, and HPC-S compute architecture trades.
+
+\textbf{Methods:}
+\begin{itemize}
+    \item \textbf{Plugin Architecture Design:} Define modality-extensible interfaces for RF/SAR/EO/IR/HSI front-ends, feature extractors, and model containers; Phase I explores RF plugin with on-sensor feature extraction (PDW-like vectors) and ML threat detection; plugin stubs document expected interfaces for Phase II modalities.
+    \item \textbf{Fusion, Detection, Classification, and Track Association Pipeline:} Design end-to-end data flow from raw observations through multimodal fusion, threat detection, classification, and track association to threat observation and event generation; characterize latency and performance limitations and requirements at each stage through experimental prototyping and simulation; design Edge DB interface for catalog correlation.
+    \item \textbf{Compute Architecture Trades:} Evaluate CPU, GPU, FPGA, and SoC candidates against SWaP, latency, and radiation tolerance requirements; prototype RF instantiation on candidate hardware with performance benchmarking.
+\end{itemize}
+
+\textbf{Evidence/TRL:}
+Phase I delivers plugin API specification with example RF plugin, feasibility
+study results including bench performance traces (latency, power, thermal), and
+prototype demonstration of fusion-detection-classification pipeline
+on representative RF threat scenarios. TRL advances from 2–3 (concept/lab
+prototype) to 3 (feasibility demonstrated).
+
+\textbf{Operational Impact:}
+Onboard edge processing eliminates ground-based latency, enabling
+rapid threat detection and autonomous decision-making in comms-denied
+environments. Modality-agnostic design supports Phase II expansion to
+multimodal fusion without payload re-architecture.
+
+\subsection{SPECTRA Edge DB: Cross-Modal Space Threat Catalog}
+\label{sec:spectra-edge-db}
+\noindent
+
+\textbf{Challenge:}
+Onboard threat identification requires compact storage and rapid
+query performance for edge track association. Current ground-centric catalogs
+are too large and query-intensive for onboard deployment. Downlink bandwidth
+constraints demand compact event descriptors and observation products.
+Extensibility to multiple modalities (SAR/EO/IR/HSI) requires schema flexibility
+without re-architecture.
+
+\textbf{Degree of Innovation:} SPECTRA Edge DB introduces three innovations for onboard threat catalogs. First, dynamic catalog slicing loads only mission-relevant threat data based on orbital parameters and intelligence. Second, compact event descriptors minimize downlink bandwidth while preserving essential information. Third, bidirectional synchronization enables the edge platform to receive catalog updates and contribute new threat observations to the community catalog. Interactive Aptitude LLC's existing OmniCat platform (TRL6, deployed at SDA TAP LAB) provides a foundation for edge-optimized catalog slicing and synchronization.
+
+\textbf{Methods:}
+\begin{itemize}
+    \item \textbf{Schema Design:} Develop modality-aware parametric descriptors for RF emitters, threat behaviors, and observation/event products; Phase I instantiates RF/EW models; document extensibility hooks for Phase II modalities.
+    \item \textbf{Edge Slice Feasibility:} Design algorithms for selecting relevant threat catalog subsets based on mission context, orbital parameters, and SDA intelligence; assess storage footprint, compression ratios, and retrieval latency for representative catalogs; prototype slice selection and loading mechanisms for Phase I RF threat models.
+    \item \textbf{Downlink Bundle Optimization:} Design compact alert and data products (event descriptor, confidence scores, supporting observations, metadata); measure bundle sizes and validate downlink efficiency.
+    \item \textbf{Edge Track Association Query Performance:} Prototype efficient data structures (e.g., spatial indices, hash tables) and query algorithms for rapid catalog association; characterize query latency and throughput limitations and requirements under realistic scenarios.
+\end{itemize}
+
+\newpage
+\textbf{Evidence/TRL:} Phase I delivers schema specification with RF/EW threat models, edge slice feasibility assessment (storage/compression/retrieval metrics), downlink bundle prototypes, experimental edge track association query analysis, and observation/event cataloging pipeline design. TRL advances from 2–3 to 3–4.
+
+\textbf{Operational Impact:} Compact onboard catalog enables autonomous threat identification and rapid decision-making without ground support. Efficient edge track association eliminates ground-based bottleneck and reduces downlink burden. Extensible schema supports Phase II multimodal expansion and SDA community integration via UDL and/or SDA TAP Lab.
+
+\subsection{SPECTRA ModSim: ModSim and HIL Testing}
+\label{sec:spectra-modsim}
+\noindent
+
+\textbf{Challenge:}
+Edge-based threat detection systems require high-fidelity modeling and simulation environments to train AI/ML models, validate performance under realistic threat conditions, and stress-test autonomous decision-making against adversarial attacks. Current approaches lack integrated frameworks for synthetic threat scenario generation, hardware-in-the-loop testing with physical sensor components, and uncertainty calibration methods that ensure operator confidence in edge-generated alerts. Without realistic synthetic threat signals spanning diverse modalities and adversarial conditions, edge processing systems cannot be adequately trained or validated before deployment.
+
+\textbf{Degree of Innovation:} SPECTRA ModSim provides an integrated modeling, simulation, and hardware-in-the-loop testing framework for edge AI/ML training and validation. High-fidelity synthetic threat scenario generation with adversarial attack injection enables realistic AI/ML training and comprehensive performance analysis across diverse threat conditions without live testing. Integrated hardware-in-the-loop testing connects synthetic scenarios with physical sensor components to validate end-to-end performance under realistic signal conditions and characterize edge processing limitations. Interactive Aptitude LLC's existing SIERO platform (TRL5 EMSO wargaming) provides a foundation for synthetic RF/EW threat scenario generation and adversarial attack injection.
+
+\textbf{Methods:}
+\begin{itemize}
+    \item \textbf{Synthetic RF Scene Generation and Attack Injection Design:} Design EWIRDB-like threat models and EMoP-like scene generation for representative RF/EW scenarios; specify jamming, spoofing, and deception injection capabilities for HPC-S and Edge DB feasibility assessment.
+    \item \textbf{AI/Algorithm Training and Uncertainty Calibration Framework:} Design AI/ML training approaches for synthetic threat scenarios; specify SIERO-like methods for confidence score calibration and autonomy decision gating; assess feasibility of uncertainty quantification.
+    \item \textbf{HIL Testing Framework Design:} Specify integration approach for AWG-stimulated RF front-end, HPC-S compute platform, and Edge DB hardware; design ModSim harness architecture for scenario injection and feasibility assessment of end-to-end behavior.
+\end{itemize}
+
+\textbf{Evidence/TRL:} Phase I delivers architecture and design specifications, proof of concept prototype demonstration on representative threat scenarios, feasibility assessment including performance characterization analysis, and test methodology documentation. TRL advances from 2–3 (concept/lab prototype) to 3 (feasibility demonstrated).
+
+\textbf{Operational Impact:} SPECTRA ModSim enables feasibility validation and AI model training on representative threat scenarios without live testing. Red-team injectors validate robustness under adversarial conditions. Uncertainty calibration ensures operator confidence in autonomous decisions. Bench validation demonstrates feasibility and establishes performance baselines (including track association latency) for Phase II maturation. Test methodology supports environmental testing and potential live testing in Phase II.
+
+\newpage
+\section{Phase I Technical Objectives}
+
+The objective of Phase I is to establish the feasibility of an edge-centric
+threat detection and track association system for contested space operations,
+aligned with SBIR Topic AIS-2 (Sensor Payloads). Phase I assesses the
+feasibility of three core SPECTRA components—HPC-S edge processing, Edge DB
+onboard catalogs, and ModSim training/validation framework—and establishes the
+concept of operations for ground processing, including SDA community
+dissemination, model updates, and catalog synchronization. SPECTRA demonstrates
+these capabilities using uplink/downlink jamming detection as the Phase I
+instantiation scenario while establishing the foundation for Phase II multi-modal expansion
+and operational prototype development.
+
+\vspace{1em}
+\noindent\textbf{\textcolor{blue}{Objective 1:} State-of-the-Art Assessment and Technology Foundation}
+
+\textbf{R\&D Questions:}
+\begin{itemize}
+    \item What are the current state-of-the-art approaches for edge-based sensor fusion and threat detection in space applications? [10,12,13,16,17]
+    \item What benefits does SPECTRA's edge-centric architecture provide over existing ground-based space domain awareness processing systems?
+    \item What technology trade-offs and design alternatives exist for edge computing, onboard databases, and HIL simulation approaches in space applications? [11]
+\end{itemize}
+
+\textbf{Feasibility Determination:}
+Literature review documenting current capabilities, performance benchmarks, and gaps in space-based edge processing and onboard databases. Assessment establishes baseline metrics for measuring SPECTRA feasibility and identifies differentiators. Trade studies compare alternatives for edge computing platforms, database architectures, and HIL simulation to inform design decisions.
+
+\vspace{1em}
+\noindent\textbf{\textcolor{blue}{Objective 2:} SPECTRA HPC-S Feasibility Assessment}
+
+\textbf{R\&D Questions:}
+\begin{itemize}
+    \item Can compute-intensive fusion, detection, classification, and track association algorithms be efficiently deployed to radiation-tolerant edge hardware while meeting SWaP constraints?
+    \item What latency and performance characteristics are achievable on candidate SoC/FPGA platforms for uplink/downlink jammer detection?
+    \item What plugin architecture design enables modular integration of diverse sensor modalities (RF/SAR/EO/IR/HSI) without system re-architecture?
+\end{itemize}
+
+\textbf{Feasibility Determination:}
+Feasibility will be determined through hardware and software analysis, including
+latency and power characterization on candidate edge platforms. A PIGEON-like
+experimental uplink/downlink threat detector will be
+tested with synthetic jamming signals to provide performance baselines.
+Observation-to-alert pipeline performance requirements will be evaluated and
+plugin architecture design documented for Phase II expansion.
+
+\vspace{1em}
+\noindent\textbf{\textcolor{blue}{Objective 3:} SPECTRA Edge DB Feasibility Assessment}
+
+\textbf{R\&D Questions:}
+\begin{itemize}
+    \item What data structures and query algorithms enable rapid edge track association for uplink/downlink jammer threats with acceptable latency?
+    \item What onboard storage capacity is required to maintain an effective edge catalog, and can dynamic catalog slicing achieve storage feasibility while maintaining query performance and operational utility?
+    \item Can the data structures, query algorithms, and storage requirements identified above be implemented within SWaP constraints using radiation-tolerant hardware?
+\end{itemize}
+
+\textbf{Feasibility Determination:}
+Feasibility will be assessed through analysis of query performance requirements and storage constraints. Prototype extensions to OmniCat will be developed to support schema evolution, compression, and catalog slicing for edge deployment. Experimental validation on microcontroller-class hardware will characterize storage footprint, compression ratios, and query latency for representative catalogs. Track association approaches will be evaluated using synthetic uplink/downlink threat catalog data and experimental interface testing with edge database prototypes.
+
+\vspace{1em}
+\noindent\textbf{\textcolor{blue}{Objective 4:} SPECTRA ModSim Feasibility Assessment}
+
+\textbf{R\&D Questions:}
+\begin{itemize}
+    \item What simulation fidelity and HIL architecture enable validation of SPECTRA components under realistic uplink/downlink jamming conditions?
+    \item Can synthetic threat signals achieve sufficient realism and diversity to train performant AI/ML algorithms for edge-based threat detection and classification?
+\end{itemize}
+
+\textbf{Feasibility Determination:}
+Minimum simulation fidelity and HIL architecture requirements will be determined for realistic validation under jamming conditions. Experimental integration between SIERO-based comms jamming emulation and PIGEON-like detection pipelines will be developed. Prototype HIL framework will generate experimental results validating uncertainty quantification under adversarial signal injection. Synthetic RF scene generation with attack injectors will be assessed through analysis of prototype scenarios. Validation requirements and protocols for Phase II baselines will be defined.
+
+\vspace{1em}
+\noindent\textbf{\textcolor{blue}{Objective 5:} System Architecture and CONOPS Development}
+
+\textbf{R\&D Questions:}
+\begin{itemize}
+    \item What system architecture and operational workflows enable ground processing to maintain threat catalogs and disseminate events to SDA community consumers (UDL, SDA TAP Lab Welder's Arc system)? [14,18]
+    \item What secure data flow and interface specifications enable edge-to-ground synchronization, model weight updates for SPECTRA HPC-S, and catalog slice updates for SPECTRA Edge DB based on contextually relevant SDA intelligence?
+    \item How can CONOPS address autonomous decision-making, reduced cognitive load and increased operator effectiveness, mission adaptability, and security posture in contested environments?
+\end{itemize}
+
+\textbf{Feasibility Determination:}
+System architecture feasibility assessed through preliminary CONOPS and data
+flow specifications. Identify
+ground-processing integration requirements with the UDL and SDA TAP Lab Welder's
+Arc system. Define secure interface specifications for edge-to-ground data
+synchronization, HPC-S model weight updates, Edge DB catalog slice updates based
+on SDA intelligence, and encrypted model deployment.
+
+\vspace{1em}
+\noindent\textbf{\textcolor{blue}{Objective 6:} Integrated System Feasibility Assessment and Phase II Transition Planning}
+
+\textbf{R\&D Questions:}
+\begin{itemize}
+    \item Can the integrated SPECTRA system (HPC-S + Edge DB + Ground Processing) demonstrate end-to-end feasibility for uplink/downlink jamming detection scenarios?
+    \item What are the Critical Technology Elements (CTEs) for SPECTRA and what technical risks, uncertainties, and issues require mitigation strategies for Phase II prototype development?
+    \item What commercialization pathways exist for SPECTRA technology beyond USSF applications?
+\end{itemize}
+
+\textbf{Feasibility Determination:}
+Integrated system feasibility assessed through analysis synthesizing all component findings. Critical Technology Elements (CTEs) identified with supporting data from literature, technical analysis, and heritage technology. Risk assessment developed with mitigation strategies for Phase II. Benefits analysis evaluates advantages over existing ground-based solutions. AIS Phase I Showcase package prepared. Commercialization plan identifies dual-use applications and market opportunities. Final report integrates technical findings, performance analysis, CTE assessments, and Phase II roadmap.
+
+\newpage
+\section{Phase I Statement of Work}
+
+\begin{longtable}{|p{0.04\textwidth}|p{0.30\textwidth}|p{0.46\textwidth}|p{0.10\textwidth}|}
+\hline
+\rowcolor{lightblue}
+\textbf{Task} & \textbf{Title} & \textbf{Description} & \textbf{Milestones} \\
+\hline
+\endfirsthead
+\caption[]{(continued)} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Task} & \textbf{Title} & \textbf{Description} & \textbf{Milestones} \\
+\hline
+\endhead
+T1 & Literature Review \& Technology Foundation &
+Literature review of edge-based sensor fusion and threat detection in space
+applications. Assess benefits over existing ground-based SDA systems. Technology trade studies comparing edge computing platforms,
+database architectures, and HIL simulation approaches.
+
+\textbf{Deliverable:} Literature Review,
+Benefits Analysis \& Trade Studies Summary. & M1–M2 \\
+\hline
+T2 & SPECTRA HPC-S Feasibility Assessment &
+Assess plugin interface and radiation-tolerant compute architecture trades
+(CPU/GPU/FPGA/SoC) within SWaP constraints. Evaluate fusion, detection, classification, and track association pipeline with synthetic jamming scenarios.
+
+\textbf{Deliverable:} HPC-S Feasibility Report, Plugin Architecture Specification, Experimental Prototype \& Performance Data. & M2–M4 \\
+\hline
+T3 & SPECTRA Edge DB Feasibility Assessment &
+Evaluate threat catalog schema with compression trades and data
+structures for track association. Assess catalog slicing feasibility within SWaP and radiation-tolerant hardware constraints.
+
+\textbf{Deliverable:} Edge DB Feasibility Report, Schema Specification, Experimental Catalog Prototype \& Performance Data. & M3–M4 \\
+\hline
+T4 & SPECTRA ModSim Feasibility Assessment &
+Assess HIL integration and synthetic jamming
+scenario generation. Evaluate synthetic threat signal realism for AI/ML training. Assess uncertainty quantification and
+validation approaches.
+
+\textbf{Deliverable:} ModSim Feasibility Report, HIL Framework Design, Experimental Integration Results \& Scenario Pack Specification. & M3–M5 \\
+\hline
+T5 & System Architecture \& CONOPS Development &
+Assess secure interface specifications for
+edge-to-ground synchronization. Develop system architecture and operational
+workflows for ground processing integration with UDL and SDA TAP Lab systems.
+
+\textbf{Deliverable:} System Architecture
+Specification, Interface Design \& CONOPS Document. & M4–M5 \\
+\hline
+T6 & Integrated Feasibility Assessment \& Phase II Planning &
+Compile integrated feasibility assessment synthesizing all component findings.
+Identify Critical Technology Elements (CTEs) and conduct risk assessment with
+mitigation strategies. Assess Phase II transition planning and commercialization pathways.
+
+\textbf{Deliverable:} Final Feasibility Report, CTE Assessment, Phase II
+Transition Plan \& AIS Phase I Showcase Package. & M5–M6 \\
+\hline
+\end{longtable}
+
+\newpage
+\subsection{Related Work}
+
+\begin{longtable}{|p{0.345\textwidth}|p{0.575\textwidth}|}
+\caption{Interactive Aptitude LLC's Related Work}
+\label{tab:related-work} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Related Projects} & \textbf{Descriptions} \\
+\hline
+\endfirsthead
+\caption[]{(continued)} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Related Projects} & \textbf{Descriptions} \\
+\hline
+\endhead
+\centering\textbf{\uline{SIERO (Synchronized Intelligence for Electro-magnetic-spectrum-operations Rapid Orchestration)}}
+
+\vspace{0.5em}
+\includegraphics[width=0.35\textwidth]{images/siero.png}
+
+\justifying
+ & TRL5 AI-driven EMSO wargaming system enabling many-vs-many simulation scenarios with dynamic adversaries for air and space platforms. Provides verifiable models of EMSO sensing, electronic attacks, and protection with trustworthy uncertainty-tracing methods that quantify simulation uncertainties and validate results against real data. Features onboard Cognitive EW AI mode switching and C2 integration for contested environments. SIERO's simulation capabilities and uncertainty quantification methods directly inform SPECTRA ModSim's synthetic RF/EW threat scenario generation, adversarial attack injection, and confidence calibration.
+
+\textit{Contract \# FA852325CB002, PoP: 11/16/2023-3/15/2025; Jackie Ringley, (478) 926-1150, jackie.ringley.1.ctr@us.af.mil} \\
+\hline
+\centering\textbf{\uline{POLARIS (Platform for Operational Lifecycle, Algorithmic Research, and Integration in SDA-Operations)}}
+
+\vspace{1em}
+\includegraphics[width=0.35\textwidth]{images/polaris.png}
+
+\justifying
+ & TRL4 validated simulation environment for Space Domain Awareness (SDA) algorithm testing and transition. Combines Basilisk astrodynamics framework with real-world sensor data, automated scoring, and standardized interfaces for algorithm evaluation. Supports spacecraft autonomy development, adversary modeling, wargaming R\&D, and space cataloging. Enables seamless integration of diverse SDA algorithms and data sources including UDL and JCO-packaged data. POLARIS's validated simulation framework and standardized algorithm evaluation interfaces inform SPECTRA ModSim's approach to synthetic scenario generation and performance characterization.
+
+\textit{STTR FA955025PB003, PoP: 1/2/2025-7/1/2025; Joshua Murphy, joshua.murphy.19@spaceforce.mil} \\
+\hline
+\centering\textbf{\uline{OmniCat (Orbital Metrics Network Infrastructure Catalog)}}
+
+\vspace{0.5em}
+\includegraphics[width=0.35\textwidth]{images/omnicat_small.png}
+
+\justifying
+ & TRL6 platform deployed at SDA TAP Lab on AWS GovCloud servers that transforms data accessibility and analytical capabilities for space domain awareness. Features advanced spatio-temporal indexing for rapid area-of-interest queries and conjunction analyses across real-time and simulated datasets. Leverages graph database structure to correlate observations from disparate sources for RSO identification and monitoring. Includes automated UDL data ingestion, batch propagation for tens of thousands of RSOs, duplicate track detection, and uncorrelated track candidate identification. Serves as AI-enabling tool providing unified access to diverse datasets for rigorous AI training and validation. OmniCat's graph database architecture and spatio-temporal indexing capabilities directly inform SPECTRA Edge DB's design for rapid threat correlation and event detection.
+
+\textit{Developed for SDA TAP Lab Cohorts 5, 6, 7, and 8.} \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.345\textwidth}|p{0.575\textwidth}|}
+\caption{COSMIAC's Related Work}
+\label{tab:cosmiac-related-work} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Related Projects} & \textbf{Descriptions} \\
+\hline
+\endfirsthead
+\caption[]{(continued)} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Related Projects} & \textbf{Descriptions} \\
+\hline
+\endhead
+\centering\textbf{\uline{PIGEON (Portable Information Gathering Experimental Observation Node)}}
+
+\includegraphics[width=0.30\textwidth]{images/pigeon.png}
+ & Distributed GNSS threat detection system using commercial cloud-edge architecture. Sensor nodes integrate dual mGNSS receivers, SDRs, and TPUs running MLTos for onboard AI inference. Detects and classifies jamming/spoofing in real time with $<$200 ms latency and $>$99.9\% uptime. Transmits threat data via Starlink SATCOM to cloud gateways with ATAK visualization. PIGEON provides direct heritage for SPECTRA HPC-S in three critical areas: RF front-end design for passive threat detection, edge ML deployment on resource-constrained hardware (TPU/FPGA acceleration), and real-time threat classification with low-latency inference pipelines. {[4,6]} \\
+\hline
+\centering\textbf{\uline{RHEME (Radiation Hardened Electronics for Missions in Extreme Environments)}}
+
+\includegraphics[width=0.30\textwidth]{images/rheme.png}
+ & Three ISS flight missions (2016, 2018, 2022) measuring radiation effects on space electronics. Evaluates single-event upsets (SEU), total ionizing dose (TID), and latch-up behavior from protons and galactic cosmic rays in LEO environment. Develops mitigation strategies including error correction, watchdog timers, and FPGA resilience techniques. RHEME provides SPECTRA with validated radiation testing methodologies, SEU/TID mitigation strategies, and FPGA-based fault tolerance approaches essential for reliable HPC-S and Edge DB operation in LEO/GEO/cislunar radiation environments. {[7,8]} \\
+\hline
+\end{longtable}
+
+\subsection{Key Personnel}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.67\textwidth}|}
+\caption{Phase I Key Personnel Working at Interactive Aptitude LLC}
+\label{tab:key-personnel-ia} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Name and Title} & \textbf{Qualifications \& Publications} \\
+\hline
+\endfirsthead
+\caption[]{(continued)} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Name and Title} & \textbf{Qualifications \& Publications} \\
+\hline
+\endhead
+\textbf{Dr. James Vaccaro (CEO)}
+
+PI
+
+\textit{US Citizen} & Ph.D. in AI with 22+ years of experience leading software engineering and R\&D efforts for defense and classified programs. Former AFRL Program Manager for decision-support AI initiatives. Extensive background in adaptive AI for mission-critical, high-tempo environments, specializing in uncertainty modeling and scalable multi-agent systems. Served as key contributor to DARPA's ACK programs, delivering real-time, explainable CoA recommendations \& advancing TRL 9 systems deployed in operational missile defense (NORAD). [1--3] \\
+\hline
+\textbf{Phil VanEvery}
+
+Lead Systems Architect
+
+\textit{US Citizen} & M.S. in Computer Science with over 10 years of experience developing high-performance software for satellite ground systems. Led GPU-accelerated image processing and Data Acquisition ISR framework development at Sandia National Laboratories and architected Neo4j/PostGIS-based orbital catalogs for Interactive Aptitude LLC supporting multi-satellite autonomy and space-object correlation. \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.67\textwidth}|}
+\caption{Phase I Key Personnel Working at COSMIAC}
+\label{tab:key-personnel-cosmiac} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Name and Title} & \textbf{Qualifications \& Publications} \\
+\hline
+\endfirsthead
+\caption[]{(continued)} \\
+\hline
+\rowcolor{lightblue}
+\textbf{Name and Title} & \textbf{Qualifications \& Publications} \\
+\hline
+\endhead
+\textbf{Dr. Jim Aarestad}
+
+Chief Scientist
+
+\textit{US Citizen} & Ph.D. in Engineering from The University of New Mexico with B.S. and M.S. degrees in Computer Engineering (2009, 2011). 15+ years of experience in secure embedded systems, FPGA design, and hardware security research. Graduate research focused on VLSI primitives for hardware security, including physical unclonable functions (PUFs) and hardware Trojan detection. Developed embedded flight software for space-based payload modules and provided engineering consultation to U.S. Air Force for GNSS systems. Research Professor at UNM's ECE department and Director of COSMIAC's Embedded and Reconfigurable Systems Laboratory. [4,5,6,7,8] \\
+\hline
+\textbf{Dr. Andrew Cochrane}
+
+Chief Engineer
+
+\textit{US Citizen} & Ph.D. in Nanoscience and Microsystems Engineering from The University of New Mexico with undergraduate degrees in Electrical and Mechanical Engineering from University of Alaska Anchorage (2012). M.S. from UNM's NSMS Professional Science Masters program (2013). 12+ years of experience in modeling and simulation, fluid mechanics, software development, and electromagnetics. Research background includes modeling and simulation of fluid mechanics for manufacturing processes. Core competencies span nanotechnology, embedded Linux systems, computer vision, circuit design, and antenna theory. [4,5,6,7,8] \\
+\hline
+\end{longtable}
+
+\section{Commercialization/Transition Plan Summary}
+
+SPECTRA presents a strong dual-use commercialization opportunity by relocating four critical computations—detection, sensor fusion, classification, and track association—from ground to edge, addressing USSF space domain awareness needs and commercial satellite constellation protection requirements. Our deployment strategy begins with USSF integration via the AIS Phase I Showcase pathway, while simultaneously targeting commercial markets including satellite constellation operators (SpaceX Starlink, Amazon Kuiper, OneWeb), space situational awareness providers, and critical infrastructure operators.
+
+\subsection{DoD/USSF Transition Pathway}
+
+Our primary transition target is USSF's space domain awareness mission, with alignment to AIS program objectives. SPECTRA addresses the operational imperative for accelerated decision timelines through automation in contested environments [15], positioning our technology for the 5-10 year horizon where autonomous capabilities become mission-critical. Our transition strategy leverages the AIS Phase I Showcase process, where our presentation and documentation serves as our Phase II proposal. This pathway moves from TRL 3–4 in Phase I to TRL 7–8 in Phase II/III through potential Phase III SBIR sole-source transitions.
+
+\subsection{Transition Plan by Phase}
+
+\begin{itemize}
+    \item \textbf{Phase I:} Feasibility assessment through simulation studies, HIL testing methodology, and RF threat detection algorithm analysis. Culminates in AIS Phase I Showcase in El Segundo, CA, where presentation serves as Phase II proposal.
+    \item \textbf{Phase II:} Development of flight-like prototype with multimodal sensor fusion expansion (SAR/EO/IR/HSI). Integration with USSF test ranges and operational evaluation.
+    \item \textbf{Phase III:} Operational deployment via SBIR Phase III awards and collaboration with SSC and USSF Space Operations Command.
+\end{itemize}
+
+\subsection{Engagement Strategy}
+
+We plan to engage with:
+\begin{itemize}
+    \item \textbf{Task Force Futures} for operational requirements and AIS program alignment.
+    \item \textbf{SpaceWERX} for technology transition coordination and rapid prototyping.
+    \item \textbf{USSF Space Operations Command (SpOC)} for operational requirements and integration with Space Force C2 infrastructure.
+    \item \textbf{Space Systems Command (SSC)} for acquisition pathway alignment and integration into space platform programs.
+    \item \textbf{AFRL Space Vehicles Directorate} for technology maturation and environmental testing.
+    \item \textbf{SDA TAP Lab} for integration with Welder's Arc and Crimson Shock, providing access to SDA program of record opportunities [18].
+\end{itemize}
+
+\subsection{Commercial Market Expansion}
+
+In parallel with DoD/USSF adoption, SPECTRA offers dual-use potential for commercial space operators:
+
+\begin{itemize}
+    \item \textbf{Satellite Constellation Operators} (SpaceX Starlink, Amazon
+    Kuiper, OneWeb): Autonomous multi-modal threat detection for protecting
+    constellations from RF interference (jamming/spoofing), optical attacks, 
+    and co-orbital threats. Edge processing enables real-time
+    threat correlation and response across sensor modalities without
+    ground-based bottlenecks, with particular value for large-scale
+    constellations where transmitting and processing raw sensor data from
+    thousands of assets would overwhelm ground infrastructure.
+
+    \item \textbf{Commercial Space Situational Awareness Providers} (LeoLabs, ExoAnalytic Solutions, Slingshot Aerospace): Multi-modal sensor fusion for tracking space objects. Modality-agnostic architecture enables integration of RF, optical, and radar observations.
+\end{itemize}
+
+\subsection{Competitive Differentiation}
+
+SPECTRA differentiates from traditional ground-centric systems by:
+
+\begin{itemize}
+    \item \textbf{Edge Computations:} Moves detection, sensor fusion, classification, and track association to edge, eliminating latency bottlenecks.
+    \item \textbf{Plugin Architecture:} Modular, vendor-agnostic design enables mission-specific sensor configurations, rapid algorithm updates, and graceful degradation—reducing integration costs and enabling technology refresh.
+    \item \textbf{Uncertainty-Aware Processing:} Autonomous threat identification and alerts with calibrated confidence levels for comms-denied environments.
+    \item \textbf{Integrated Edge Database:} Onboard catalog slices enable rapid track association and expanded classification capabilities. Data curation enables reduced downlink burden.
+\end{itemize}
+
+\subsection{Risk Mitigation Strategy}
+
+Key risks and mitigation strategies:
+
+\begin{itemize}
+    \item \textbf{Space Environment Qualification:} Early radiation tolerance evaluation; thermal management prototyping; graceful degradation pathways.
+    \item \textbf{Integration Complexity:} Modular, SOSA-compliant interfaces enable integration with diverse platforms [11]; early standards alignment (CCSDS/BM-C2).
+    \item \textbf{Cybersecurity:} Security-by-design principles (memory-safe runtime, signed updates, zero-trust data handling).
+    \item \textbf{ITAR Compliance:} Full compliance with ITAR restrictions; personnel security clearance readiness; controlled access protocols.
+    \item \textbf{Operational Adoption:} Low-training operator interfaces; early engagement with operations personnel.
+\end{itemize}
+
+\subsection{Revenue Model and Scaling Strategy}
+
+SPECTRA will follow a dual-track monetization strategy:
+
+\begin{itemize}
+    \item \textbf{Government (USSF):} Direct licensing under Phase III SBIR sole-source authority.
+    \item \textbf{Commercial:}
+    \begin{itemize}
+        \item \textbf{Space Operators:} Modular SPECTRA units for integration into commercial satellites.
+        \item \textbf{Critical Infrastructure:} Subscription model for space threat monitoring services.
+        \item \textbf{Technology Licensing:} HIL simulation and test toolchain licensing.
+    \end{itemize}
+\end{itemize}
+
+Initial Phase III USSF deployments target \$1.5M–\$2.5M contracts based on comparable AIS program scales. Commercial market penetration will follow government deployment.
+
+\begin{longtable}{p{0.76\textwidth}p{0.19\textwidth}}
+\caption{Commercialization Timeline} \\
+\rowcolor{lightblue}
+\textbf{Milestone} & \textbf{Target Date} \\
+\endfirsthead
+\caption[]{(continued)} \\
+\rowcolor{lightblue}
+\textbf{Milestone} & \textbf{Target Date} \\
+\endhead
+Complete AIS Phase I Showcase (serves as Phase II proposal) in El Segundo, CA & Q2 2027 \\
+AIS Phase II award decision and program initiation & Q3 2027 \\
+Achieve TRL 7 through flight-like prototype and environmental testing & Q3 2028 \\
+Begin operational evaluations with USSF space operations units & Q1 2029 \\
+Complete Phase II, reaching TRL 8 and begin Phase III transition planning and certification prep & Q3 2029 \\
+\end{longtable}
+
+\section{Facilities/Equipment}
+
+The combination of Interactive Aptitude LLC's AI/ML computational resources and
+COSMIAC's aerospace hardware capabilities provides comprehensive support for SPECTRA
+development from initial feasibility studies through space-qualified prototype
+demonstration, supporting the AIS Phase I objectives and preparing for
+Phase II transition.
+
+\subsection{Interactive Aptitude LLC Facilities}
+
+Interactive Aptitude LLC, headquartered in San Diego, CA, is equipped with
+advanced computing resources tailored for AI-driven applications. Our
+infrastructure includes a private cloud optimized for machine learning
+workloads, featuring high-end GPUs and extensive storage and memory, supporting
+Phase I tasks such as multimodal data processing and RF signal analysis. For
+larger-scale computational needs, we leverage AWS Cloud services, including
+SageMaker and RedShift, ensuring scalable processing capabilities.
+
+To meet DoD security requirements, we maintain a Facility Clearance with the
+Defense Counterintelligence and Security Agency (DCSA), and our personnel hold
+active Secret clearances, with the ability to upgrade as needed for future
+project phases. We implement stringent data security measures compliant with DoD
+Risk Management Framework (RMF) and NIST SP 800-171 standards, ensuring secure
+handling of Controlled Unclassified Information (CUI). Our security protocols
+include:
+
+\begin{enumerate}
+    \item FIPS 140-2 encryption for data in transit and at rest
+    \item Role-Based Access Controls (RBAC) and multi-factor authentication (MFA)
+    \item Regular audits and validation to align with DoD cybersecurity expectations
+\end{enumerate}
+
+For classified projects, we utilize secure facilities at Robins AFB and Hanscom AFB and partner with Westway Enterprises for turn-key secure space solutions, ensuring full compliance with DoD regulations. Our practices guarantee secure data management and adherence to USSF and DoD-specific standards.
+
+These computational resources support rapid prototyping and experimental validation of SIERO extensions for SPECTRA ModSim adversarial signal emulation and SPECTRA Edge DB prototype development with OmniCat support. Our infrastructure enables iterative development cycles for Phase I experimental prototype demonstrations and performance characterization.
+
+\subsection{COSMIAC (University of New Mexico) Facilities}
+
+COSMIAC serves as our research institution partner, providing specialized aerospace and defense capabilities for SPECTRA development. Located in Albuquerque, NM, COSMIAC operates approximately 30,000 square feet of advanced research facilities across multiple buildings, including cleanrooms, laboratories, and high-bay manufacturing spaces. Key capabilities include:
+
+\begin{itemize}
+    \item \textbf{RF and Communications Systems}: RF expertise spanning 450 MHz to 84 GHz with two 24/7 satellite ground stations, comprehensive RF test laboratories, and software-defined radio development capabilities supporting GNSS signal analysis and threat detection [4,5,6,7].
+    \item \textbf{Space Systems and Radiation Testing}: On-site radiation effects laboratories with access to national testing facilities, complete small satellite development capabilities, and thermal-vacuum chambers for space environment simulation and qualification [7,8,10].
+    \item \textbf{Manufacturing and Prototyping}: Microprocessor fabrication laboratory, cleanroom facilities, additive manufacturing (3D printing), precision CNC machining, and laser etching capabilities for rapid hardware prototyping and custom component fabrication.
+    \item \textbf{Specialized Facilities}: Dark room for optical testing, welding and metal work shops, air purification systems, and dedicated student research laboratories supporting graduate-level SPECTRA development activities.
+    \item \textbf{Security and Personnel}: TS/SCI cleared staff and consultants, all U.S. citizens supporting ITAR compliance, with appropriate physical security measures for handling controlled technical information.
+\end{itemize}
+
+COSMIAC's RF test laboratories, SDR capabilities, and AWG equipment enable experimental validation of SPECTRA prototypes on microcontroller-class hardware and AWG-stimulated HIL testing for component integration. The combination of RF signal generation, edge computing hardware, and bench testing infrastructure supports experimental prototype development and performance characterization throughout the full SPECTRA product maturation lifecycle—from Phase I feasibility determination through Phase II flight-like prototype development, environmental testing, and radiation qualification, to Phase III operational deployment readiness.
+
+\newpage
+\section{References}
+\noindent
+[1] J. Vaccaro, "Autonomous Dynamic Planning and Execution for Very Large Partially Observable and Stochastic Environments," Computer Engineering Ph.D. Dissertation, June 2010.
+
+\noindent
+[2] J. Vaccaro, "Dynamic Planning in a Real-Time Multi-Player Strategy Game," AFRL Report, 2011.
+
+\noindent
+[3] V. Bajenaru, J. Vaccaro, M. Colby, B. Benyo, "Comprehensive Top-K Recommender System for Command and Control, using Novel Evaluation and Optimization Algorithms," SPIE 2022 DCSC, April 2022.
+
+\noindent
+[4] C. Rathbun, C. Kief, L. Hernandez, R. Hock-Mysliwiec, and M. Starks, "Advancing Real-Time GNSS Data Transmission and Education Through ATAK Integration at COSMIAC," 39th Annual Small Satellite Conference (SSC25), paper SSC25-P3-08, Albuquerque, NM, 2025. Approved for public release; AFRL-2625.
+
+\noindent
+[5] C. Morales Chacon, "Design, Optimization, and Hardware Deployment of a Deep Learning Model for GPS Spoofing Detection using GNSS Satellite Receiver Protocol Data," UNM ECE MS Thesis, 2023.
+
+\noindent
+[6] COSMIAC, "Positioning, Navigation, and Timing (PNT) Project," University of New Mexico.
+
+\noindent
+[7] COSMIAC, "SPARC-1 (6U CubeSat) Mission," University of New Mexico, 2019.
+
+\noindent
+[8] COSMIAC, "Radiation Hardened Electronic Memory Experiment (RHEME)," University of New Mexico.
+
+\noindent
+[9] A. Bendale and T. E. Boult, "Towards Open World Recognition," IEEE CVPR, 2015.
+
+\noindent
+[10] J. Keller, "Taking Radiation-Hardened Electronics to New Heights," Military \& Aerospace Electronics, April 2024.
+
+\noindent
+[11] R. J. Niewoehner and M. R. Szwed, "Systems Engineering Principles for Space Mission Design," Defense Technical Information Center (DTIC), Report AD1048253, November 2017.
+
+\noindent
+[12] IEEE Paper on Space AI/ML, IEEE Xplore Digital Library.
+
+\noindent
+[13] Lockheed Martin, "AI/ML Mission Processing Onboard Satellites," AIAA Paper 2022-1472.
+
+\noindent
+[14] "Space Warfighting - A Framework for Planners," U.S. Space Force, April 10, 2025.
+
+\noindent
+[15] "How US Space Command is preparing for satellite-on-satellite combat," The Economist, July 27, 2025.
+
+\noindent
+[16] RAND Research Report: "Artificial Intelligence and Machine Learning for Space Domain Awareness," RRA2318-1.
+
+\noindent
+[17] NASA, "Current Technology in Space v4 Briefing," 2024.
+
+\noindent
+[18] S. P. Allen, "SDA TAP Lab Using Commercial Technology to Avoid Operational Surprise," AMOS Technical Conference 2024.
+
+\end{document}

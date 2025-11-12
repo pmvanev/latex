@@ -1,0 +1,1992 @@
+% ============================================================================
+% PREAMBLE
+% ============================================================================
+% Everything before \begin{document} is called the "preamble"
+% The preamble is where you:
+%   - Define the document class (article, book, report, etc.)
+%   - Import packages to add functionality
+%   - Set document-wide settings (fonts, margins, etc.)
+%   - Define custom commands and macros
+\documentclass{article}  % Defines the type of document (article, book, report, etc.)
+
+
+% Import packages with \usepackage{packagename}
+% This example imports the graphicx package for including images
+\usepackage{graphicx}
+
+% The amsmath package provides advanced math environments and symbols
+\usepackage{amsmath}
+
+% The amssymb package provides additional math symbols
+\usepackage{amssymb}
+
+% TikZ is a powerful package for creating diagrams and figures
+% We'll use this later to draw some examples
+\usepackage{tikz}
+\usetikzlibrary{positioning}  % For relative positioning with 'of' syntax
+\usetikzlibrary{shapes.geometric}  % For rectangle, ellipse, and other shapes
+\usetikzlibrary{arrows.meta}  % For better arrow styles
+
+% The longtable package allows tables to span multiple pages
+\usepackage{longtable}
+
+% Bibliography management with biblatex (modern approach)
+% The 'style=numeric' option produces numbered citations like [1], [2], etc.
+% The 'backend=biber' option uses biber for processing (more powerful than bibtex)
+\usepackage[style=numeric, backend=biber]{biblatex}
+\addbibresource{references.bib}  % Specify the bibliography file
+
+% Set the font to Times New Roman
+% The mathptmx package provides Times-like fonts for text and math
+\usepackage{mathptmx}
+
+% EXPERIMENT: Try uncommenting the line below to use bookman instead!
+% \usepackage{bookman}
+
+% Set 1 inch margins on all sides
+% The geometry package makes it easy to control page layout
+% EXPERIMENT: Try changing "1in" to "0.5in" or "1.5in" and recompile to see the difference!
+\usepackage[margin=1in]{geometry}
+
+% Define the author's name as a variable
+% This can be used throughout the document
+% EXPERIMENT: Change "John Doe" to your own name and recompile!
+\newcommand{\authorname}{John Doe}
+
+% Reduce vertical spacing in lists
+% By default, LaTeX adds a lot of space between list items
+% This makes lists more compact and saves space
+% EXPERIMENT: Comment the lines below to see the default looser list spacing!
+\usepackage{enumitem}
+\setlist{itemsep=0pt, parsep=0pt}
+
+% Text alignment options
+% By default, LaTeX uses fully justified text (flush left and right)
+% EXPERIMENT: Uncomment ONE of the lines below to change text alignment
+% Note: These affect the entire document!
+% \usepackage[document]{ragged2e}  % Required for the alignment commands below
+% \raggedright   % Left-aligned (ragged right edge)
+% \raggedleft    % Right-aligned (ragged left edge)
+% \centering     % Centered text
+
+% For fully justified (default), don't uncomment any of the above
+
+% ============================================================================
+% CUSTOM EXPERIMENT ENVIRONMENT
+% ============================================================================
+% Load packages needed for the custom environment
+\usepackage{xcolor}      % For colored text and backgrounds
+\usepackage{framed}      % For boxes around content
+\usepackage{mdframed}    % For more advanced framed boxes
+
+% LaTeX allows you to define custom environments using \newenvironment{name}{begin code}{end code}
+% Environments are reusable formatting blocks that you can use throughout your document.
+% They're similar to functions in programming - you define them once and use them many times.
+%
+% Here we define an "experiment" environment that creates a visually distinct blue box
+% to highlight interactive experiments in this tutorial. This demonstrates:
+% 1. How to create custom environments (a powerful LaTeX feature)
+% 2. How to use the mdframed package for fancy boxes
+% 3. How to combine colors, fonts, and spacing for visual impact
+%
+% Usage: \begin{experiment} ... \end{experiment}
+\newenvironment{experiment}
+{
+    \begin{mdframed}[
+        backgroundcolor=blue!10,
+        linecolor=blue!60,
+        linewidth=2pt,
+        roundcorner=5pt,
+        innertopmargin=10pt,
+        innerbottommargin=10pt,
+        innerleftmargin=10pt,
+        innerrightmargin=10pt
+    ]
+    \color{blue!80!black}
+    \textbf{\Large $\star$ EXPERIMENT $\star$}
+    \normalsize
+    \par\vspace{2mm}
+    \itshape
+}
+{
+    \end{mdframed}
+}
+
+% Define a "keypoint" environment for highlighting important takeaways
+% This creates a visually distinct box with bold, dark yellow text
+% Usage: \begin{keypoint} ... \end{keypoint}
+\newenvironment{keypoint}
+{
+    \begin{mdframed}[
+        backgroundcolor=yellow!15,
+        linecolor=orange!70!black,
+        linewidth=2pt,
+        roundcorner=5pt,
+        innertopmargin=10pt,
+        innerbottommargin=10pt,
+        innerleftmargin=10pt,
+        innerrightmargin=10pt
+    ]
+    \color{orange!70!black}
+    \textbf{\Large $\blacktriangleright$ KEY POINT $\blacktriangleleft$}
+    \normalsize
+    \par\vspace{2mm}
+    \bfseries
+}
+{
+    \end{mdframed}
+}
+
+% ============================================================================
+% HEADERS AND FOOTERS
+% ============================================================================
+% The fancyhdr package allows you to customize headers and footers
+\usepackage{fancyhdr}
+
+% Set the page style to "fancy" to use custom headers/footers
+\pagestyle{fancy}
+
+% Clear default headers and footers
+\fancyhf{}
+
+% Set header content
+% L = Left, C = Center, R = Right
+\fancyhead[L]{\authorname}           % Author name on the left
+\fancyhead[C]{LaTeX Tutorial}        % Title in the center
+\fancyhead[R]{\today}                % Date on the right
+
+% Set footer content
+\fancyfoot[C]{\thepage}              % Page number in the center (\thepage = current page number)
+
+% EXPERIMENT: Try uncommenting these lines for different header/footer styles!
+% \fancyhead[L]{Left Header}
+% \fancyhead[R]{Right Header}
+% \fancyfoot[L]{Left Footer}
+% \fancyfoot[R]{Right Footer}
+
+% ============================================================================
+% DOCUMENT
+% ============================================================================
+% All visible content must go between \begin{document} and \end{document}
+% This is called an "environment" - a common pattern in LaTeX
+% Environments use the syntax: \begin{name} ... \end{name}
+%
+% Key points about the document environment:
+%   - Content outside this environment won't appear in the output
+%   - Order matters: things appear in the order you write them (mostly)
+%   - Multiple spaces are treated as one space
+%   - Blank lines create paragraph breaks
+%   - % starts a comment (the rest of the line is ignored)
+
+\begin{document}
+
+% ============================================================================
+% FRONT MATTER
+% ============================================================================
+% Front matter includes the title page, table of contents, and lists
+
+% First, define the title and author in the preamble (we already did \authorname)
+\title{My First \LaTeX{} Document}
+\author{\authorname}
+\date{\today}  % \today automatically inserts today's date, or use a specific date
+
+% Generate the title page
+\maketitle
+\newpage
+
+% NOTE: The title page uses a different page style by default (usually "plain")
+% so headers/footers won't appear on it unless you force them
+% EXPERIMENT: Uncomment the line below to show headers/footers on the title page
+\thispagestyle{fancy}
+
+% Generate table of contents
+% NOTE: You may need to compile TWICE for the TOC to appear correctly!
+\tableofcontents
+
+% Generate list of figures (will be empty until we add figures)
+\listoffigures
+
+% Generate list of tables (will be empty until we add tables)
+\listoftables
+
+% Start a new page after front matter
+\newpage
+
+% ============================================================================
+% INTRODUCTION
+% ============================================================================
+
+\newpage
+\section{Introduction}
+
+Welcome to this interactive \LaTeX{} tutorial! This document is designed to provide a gentle introduction to \LaTeX{} for people who have never used it before.
+
+\subsection{How to Use This Document}
+
+This document is both a tutorial \textit{and} an example. You should:
+\begin{itemize}
+    \item Read the compiled PDF to learn about \LaTeX{} concepts
+    \item Open the \texttt{.tex} source file to see how everything is created
+    \item Try modifying the source and recompiling to see what changes
+\end{itemize}
+
+\subsection{About the EXPERIMENT Boxes}
+
+Throughout this document, you'll see blue boxes like this:
+
+\begin{experiment}
+This is an example EXPERIMENT box. When you see one of these, it means there's something interesting in the source code that you should try modifying!
+\end{experiment}
+
+These boxes indicate places where you can experiment with the code to learn how \LaTeX{} works. The experiments range from simple changes (like modifying text) to more advanced topics (like changing document formatting).
+
+\subsection{What You'll Learn}
+
+This tutorial covers:
+\begin{itemize}
+    \item Document structure and the preamble
+    \item Sections, lists, and basic formatting
+    \item Mathematical equations (from simple to advanced)
+    \item Tables and figures (coming soon in this document!)
+    \item Common gotchas and how to avoid them
+\end{itemize}
+
+Let's get started!
+
+\newpage
+
+% ============================================================================
+% WHAT IS LATEX?
+% ============================================================================
+
+\newpage
+\section{What is \LaTeX{}?}
+
+\LaTeX{} is a document preparation system for high-quality typesetting. It was created by Leslie Lamport in 1984 as a set of macros built on top of Donald Knuth's \TeX{} typesetting system (created in 1978). The name ``\LaTeX{}'' combines ``La'' from \textbf{La}mport with ``\TeX{}''---literally meaning ``Lamport's \TeX{}''. For a comprehensive guide to \TeX{}, see Knuth's classic book \cite{knuth1984}.
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=3cm,
+    box/.style={rectangle, draw, thick, minimum width=2.5cm, minimum height=1.5cm, align=center, fill=blue!10},
+    arrow/.style={-{Stealth[length=3mm]}, thick}
+]
+    % Nodes
+    \node[box] (texfile) {\texttt{.tex} file\\[2mm]\small LaTeX\\Source Code};
+    \node[box, right=of texfile, fill=orange!20] (compiler) {LaTeX\\Compiler\\[2mm]\small (pdflatex)};
+    \node[box, right=of compiler, fill=green!10] (pdf) {PDF\\Document};
+
+    % Arrows
+    \draw[arrow] (texfile) -- (compiler);
+    \draw[arrow] (compiler) -- (pdf);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Pronunciation}
+The name is commonly pronounced ``LAY-tek'' or ``LAH-tek''.
+
+The ``X'' represents the Greek letter chi ($\chi$), not the English letter ``x'', so it should be pronounced with a ``k'' sound, not ``ks''. Pronouncing it as ``LAY-tecks'' is technically incorrect, though you'll hear it in practice.
+
+\subsection{The \textbackslash LaTeX\{\} Command}
+Notice how we write \LaTeX{} with special formatting? That's done using the \texttt{\textbackslash LaTeX\{\}} command. This produces the stylized logo with the raised ``A'' and lowered ``E''. The empty braces \texttt{\{\}} after it prevent \LaTeX{} from eating the space that follows.
+
+Try it: \LaTeX{} is awesome! Without the braces, you'd get:``\LaTeX is awesome!'' (notice the missing space).
+
+\subsection{Pros and Cons of \LaTeX{}}
+
+Before diving into the technical details, let's consider why you might choose \LaTeX{} over other document editors like Microsoft Word or Google Docs. Here's an honest comparison:
+
+\begin{longtable}{|p{0.47\textwidth}|p{0.47\textwidth}|}
+\caption{Comparison of \LaTeX{} advantages and disadvantages} \label{tab:proscons} \\
+\hline
+\textbf{Pros} & \textbf{Cons} \\
+\hline
+\endfirsthead
+
+\multicolumn{2}{c}{\textit{(continued from previous page)}} \\
+\hline
+\textbf{Pros} & \textbf{Cons} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{2}{r}{\textit{(continued on next page)}} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+\textbf{Version control with Git/GitHub/GitLab:} Plain text files work perfectly with version control systems, making it easy to track changes, collaborate, and merge contributions. & \textbf{Learning curve:} You have to learn the syntax and commands before you can be productive. \\
+\hline
+\textbf{Formatting as code:} Separate content from presentation. Change the entire document's appearance by modifying the preamble. & \textbf{Debugging and compiler errors:} Compilation errors can be cryptic and frustrating, especially for beginners. \\
+\hline
+\textbf{Professional typesetting and equations (Section \ref{sec:equations}):} Unmatched quality for mathematical notation and scientific documents. & \textbf{Environment setup:} Installing and managing \LaTeX{} distributions, packages, and editors requires some technical knowledge. \\
+\hline
+\textbf{Templates:} Reusable document templates ensure consistency across projects and publications. & \textbf{Tricks and gotchas (Sections \ref{sec:gotchas1} and \ref{sec:gotchas2}):} Many non-intuitive behaviors require learning workarounds and best practices. \\
+\hline
+\textbf{TikZ diagrams (Section \ref{sec:tikz}):} Create publication-quality diagrams programmatically that scale perfectly. & \\
+\hline
+\textbf{LLM assistance:} Modern AI tools can generate \LaTeX{} code, debug errors, and create complex diagrams in one place. & \\
+\hline
+\textbf{Professional PDFs:} Creates polished, publication-ready documents with consistent formatting. & \\
+\hline
+\textbf{Cross-platform:} Works identically on Linux, Windows, and macOS. & \\
+\hline
+\textbf{Automatic reference resolution:} Labels and cross-references update automatically when you add or remove content. & \\
+\hline
+\end{longtable}
+
+\textbf{Bottom line:} \LaTeX{} has a steeper learning curve than WYSIWYG (What You See Is What You Get) editors, but offers unmatched control, quality, and collaboration features for technical documents. It's particularly valuable for academic papers, theses, technical reports, and any document with complex equations or diagrams. \textbf{Importantly, modern LLM tools can now assist with and even drive the entire creation of a \LaTeX{} document---generating code, creating diagrams, debugging errors, and compiling the final PDF---all in one place with no copy/pasting between tools required.} This dramatically reduces the learning curve and makes \LaTeX{} accessible to beginners. \textbf{In fact, this entire 35-page document---including all diagrams, tables, equations, formatting, structure, and content---was created with Claude Sonnet 4.5 using only natural language prompts, with not a single manual edit to anything other than sentence content.}
+
+\subsection{Document Structure}
+
+Every \LaTeX{} document has two main parts:
+
+\subsubsection{The Preamble}
+
+The \textbf{preamble} is everything \textit{before} \texttt{\textbackslash begin\{document\}}. This is where you:
+\begin{itemize}
+    \item Declare the document class (article, book, report, etc.)
+    \item Load packages (extensions that add functionality)
+    \item Set document-wide options (margins, fonts, colors, etc.)
+    \item Define custom commands and environments
+    \item Configure headers, footers, and other formatting
+\end{itemize}
+
+Think of the preamble as the ``configuration section'' of your document. Nothing in the preamble appears in the final PDF - it just sets up how the document will be formatted.
+
+\begin{experiment}
+\textbf{Preamble Experiments:} Scroll to the top of the source file to experiment with preamble settings:
+\begin{itemize}
+    \item \textbf{Font Selection} (around line 25): Try uncommenting the Bookman font line to see how it changes the document's appearance compared to Times New Roman.
+    \item \textbf{Page Margins} (around line 30): Try changing the margin from 1in to 0.5in or 1.5in to see the effect on page layout.
+    \item \textbf{Author Name Variable} (around line 35): Change the author name to see how variables work in \LaTeX{}. Notice how it updates in both the title and the header!
+    \item \textbf{Text Alignment} (around line 48): Try uncommenting one of the alignment options (left, right, or centered) to see how it affects the entire document. The default is fully justified.
+\end{itemize}
+\end{experiment}
+
+\subsubsection{The Document Environment}
+
+Everything between \texttt{\textbackslash begin\{document\}} and \texttt{\textbackslash end\{document\}} is the actual content that appears in your PDF. This includes:
+\begin{itemize}
+    \item Title, author, and date (using \texttt{\textbackslash maketitle})
+    \item Table of contents (using \texttt{\textbackslash tableofcontents})
+    \item List of figures (using \texttt{\textbackslash listoffigures})
+    \item List of tables (using \texttt{\textbackslash listoftables})
+    \item All sections, text, equations, figures, tables, etc.
+    \item Appendices (optional supplementary material using \texttt{\textbackslash appendix})
+    \item Page numbers (automatically generated, or use \texttt{\textbackslash thepage} to reference the current page number)
+\end{itemize}
+
+\begin{keypoint}
+The preamble configures, the document environment contains content.
+\end{keypoint}
+
+\textbf{Note on front matter:} Commands like \texttt{\textbackslash tableofcontents}, \texttt{\textbackslash listoffigures}, and \texttt{\textbackslash listoftables} automatically generate their content based on the sections, figures, and tables in your document. You typically place these commands near the beginning of the document environment, right after \texttt{\textbackslash maketitle}.
+
+\subsection{Commands, Environments, and Macros}
+
+\LaTeX{} provides several ways to format and structure your document:
+
+\subsubsection{Commands}
+
+Commands start with a backslash and perform an action. They come in several forms:
+
+\begin{itemize}
+    \item \textbf{Simple commands:} \texttt{\textbackslash LaTeX\{\}} produces \LaTeX{}
+    \item \textbf{Commands with arguments:} \texttt{\textbackslash textbf\{bold text\}} produces \textbf{bold text}
+    \item \textbf{Commands with optional arguments:} \texttt{\textbackslash section[short]\{long title\}}
+\end{itemize}
+
+Commands are like function calls in programming - they take input and produce output.
+
+\subsubsection{Environments}
+
+Environments are blocks of content with special formatting. They always come in pairs:
+
+\begin{verbatim}
+\begin{environmentname}
+    content goes here
+\end{environmentname}
+\end{verbatim}
+
+Common environments include:
+\begin{itemize}
+    \item \texttt{itemize} - bulleted lists (like this one!)
+    \item \texttt{enumerate} - numbered lists
+    \item \texttt{equation} - mathematical equations
+    \item \texttt{figure} and \texttt{table} - floating content
+    \item \texttt{center} - centered content
+\end{itemize}
+
+You can also define your own custom environments (like the \texttt{experiment} environment used in this document - see the preamble for how it's defined!).
+
+\subsubsection{Macros and Custom Commands}
+
+You can define your own commands using \texttt{\textbackslash newcommand}. This is useful for:
+\begin{itemize}
+    \item Storing repeated text (like the author name in this document)
+    \item Creating shortcuts for complex formatting
+    \item Ensuring consistency throughout your document
+\end{itemize}
+
+For example, in the preamble of this document, we defined:
+\begin{verbatim}
+\newcommand{\authorname}{John Doe}
+\end{verbatim}
+
+Now we can use \texttt{\textbackslash authorname} anywhere in the document, and if we change it in the preamble, it updates everywhere automatically. This is similar to defining variables or constants in programming.
+
+\begin{keypoint}
+Commands are like functions, environments are like code blocks, and macros are like variables or custom functions you define yourself.
+\end{keypoint}
+
+\subsubsection{Putting It All Together}
+
+Now that you understand the basic building blocks, let's see what a complete \LaTeX{} document structure looks like. Here's the scaffolding you'll fill in when creating your own documents:
+
+\begin{verbatim}
+% ============================================================================
+% PREAMBLE - Configuration section
+% ============================================================================
+\documentclass{article}        % or book, report, etc.
+
+% Import packages
+\usepackage{graphicx}          % For images
+\usepackage{amsmath}           % For math equations
+\usepackage{amssymb}           % For math symbols
+\usepackage{tikz}              % For diagrams
+\usetikzlibrary{positioning}   % For relative positioning in TikZ
+\usepackage{longtable}         % For tables spanning multiple pages
+\usepackage[style=numeric, backend=biber]{biblatex}  % For bibliography
+\addbibresource{references.bib}  % Specify bibliography file
+\usepackage{geometry}          % For margins
+\usepackage{fancyhdr}          % For headers/footers
+
+% Configure page style
+\pagestyle{fancy}
+\fancyhead[L]{Left Header}
+\fancyhead[C]{Center Header}
+\fancyhead[R]{Right Header}
+\fancyfoot[C]{\thepage}        % \thepage displays current page number
+
+% Define custom commands
+\newcommand{\authorname}{Your Name}
+
+% ============================================================================
+% DOCUMENT - Content section
+% ============================================================================
+\begin{document}
+
+% Front matter
+\title{Your Document Title}
+\author{\authorname}
+\date{\today}
+\maketitle
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\newpage % Start main content on a new page
+         % can also be used for contents, listoftables, listoffigures, etc.
+
+% Main content
+\section{Introduction}
+Your content goes here...
+
+You can cite sources like this: \cite{key1, key2}
+
+\section{Methods}
+More content...
+
+\section{Results}
+Even more content...
+
+\section{Conclusion}
+Final thoughts...
+
+% Appendices (optional)
+\appendix
+\section{Additional Data}
+Supplementary material...
+
+\section{Code Listings}
+More supplementary material...
+
+% Bibliography
+\printbibliography
+
+\end{document}
+\end{verbatim}
+
+This template shows the complete roadmap: configure everything in the preamble, then fill in your content in the document environment. Everything before \texttt{\textbackslash begin\{document\}} sets up \textit{how} your document looks; everything after defines \textit{what} it contains.
+
+\textbf{About Page Numbers:} \LaTeX{} automatically numbers pages. Use \texttt{\textbackslash thepage} to display the current page number (commonly used in headers/footers as shown in the example above). You can also reference it in text if needed, though this is less common.
+
+\textbf{About Appendices:} If you need appendices (supplementary material at the end of your document), simply add \texttt{\textbackslash appendix} after your main content. This command changes the section numbering from numbers (1, 2, 3...) to letters (A, B, C...). All \texttt{\textbackslash section} commands after \texttt{\textbackslash appendix} become appendix sections. Appendices are optional and commonly used for supplementary data, detailed proofs, code listings, or additional figures that support but aren't essential to the main text.
+
+\subsection{Compiling \LaTeX{} Documents}
+
+Unlike word processors where you see the result immediately, \LaTeX{} requires a \textbf{compilation step} to convert your \texttt{.tex} source file into a PDF.
+
+\subsubsection{Basic Compilation}
+
+The most common way to compile a \LaTeX{} document is using the \texttt{pdflatex} command:
+
+\begin{verbatim}
+pdflatex hello_doc.tex
+\end{verbatim}
+
+This reads your \texttt{.tex} file and produces a \texttt{.pdf} file. You may need to run it \textbf{multiple times} to resolve cross-references, table of contents, and citations (see the ``Multiple Compilation Passes'' subsection in Gotchas Part I for details).
+
+\subsubsection{Files Created During Compilation}
+
+When you compile a \LaTeX{} document, the compiler creates several auxiliary files in addition to your final PDF. Understanding these files helps you troubleshoot problems and know what's safe to delete. Here are the most common files:
+
+\begin{itemize}
+    \item \textbf{.pdf} - The final compiled document (this is what you want!)
+    \item \textbf{.aux} - Auxiliary file containing cross-reference information, labels, and citations. Used for resolving \texttt{\textbackslash ref} commands and building the table of contents. Required for multiple compilation passes.
+    \item \textbf{.log} - Detailed log file showing everything that happened during compilation, including warnings, errors, and package information. Check this file when debugging compilation problems.
+    \item \textbf{.toc} - Table of Contents data. Generated from your \texttt{\textbackslash section} commands and used by \texttt{\textbackslash tableofcontents}.
+    \item \textbf{.lof} - List of Figures data. Generated from your figure captions and used by \texttt{\textbackslash listoffigures}.
+    \item \textbf{.lot} - List of Tables data. Generated from your table captions and used by \texttt{\textbackslash listoftables}.
+    \item \textbf{.out} - Outline/bookmark information for PDF navigation (created when using the \texttt{hyperref} package).
+    \item \textbf{.bbl} - Bibliography data (created by BibTeX when using citations).
+    \item \textbf{.blg} - Bibliography log file (created by BibTeX).
+    \item \textbf{.synctex.gz} - Synchronization file for jumping between source code and PDF preview in some editors.
+\end{itemize}
+
+\textbf{Can I delete these files?} Yes! All of these auxiliary files (except the .pdf) can be safely deleted. They will be regenerated the next time you compile. Many editors have a ``Clean'' or ``Clean Auxiliary Files'' command that removes them automatically. This is useful if you encounter strange compilation errors - sometimes deleting auxiliary files and recompiling from scratch fixes the problem.
+
+\textbf{Debugging with LLMs:} When you encounter compilation errors, the \texttt{.log} file is your best friend! It contains detailed information about what went wrong. You can copy the error messages from the \texttt{.log} file and paste them into an LLM (like ChatGPT or Claude) along with the relevant portion of your \texttt{.tex} file. LLMs are excellent at diagnosing \LaTeX{} compilation errors and suggesting fixes. This is often much faster than manually searching through documentation or Stack Overflow!
+
+\textbf{Should I commit these files to version control?} Generally, no. Most people only commit the \texttt{.tex} source files and any images/data files to Git. The \texttt{.pdf} and auxiliary files are generated outputs. A typical \texttt{.gitignore} for \LaTeX{} projects includes:
+
+\begin{verbatim}
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+\end{verbatim}
+
+\subsubsection{\LaTeX{} Tools and Environments}
+
+There are many tools available for writing and compiling \LaTeX{} documents. We leave it up to you to set up your own \LaTeX{} environment, but here are some popular options:
+
+\textbf{Distributions (provide the \LaTeX{} compiler):}
+\begin{itemize}
+    \item \textbf{MiKTeX} (Windows, macOS, Linux) - \texttt{https://miktex.org/}
+    \item \textbf{TeX Live} (Windows, macOS, Linux) - \texttt{https://www.tug.org/texlive/}
+    \item \textbf{MacTeX} (macOS) - \texttt{https://www.tug.org/mactex/}
+\end{itemize}
+
+\textbf{Editors and IDEs:}
+\begin{itemize}
+    \item \textbf{Overleaf} (Online, collaborative) \\
+    \texttt{https://www.overleaf.com/}
+    \item \textbf{TeXmaker} (Cross-platform, dedicated \LaTeX{} editor) \\
+    \texttt{https://www.xm1math.net/texmaker/}
+    \item \textbf{TeXstudio} (Cross-platform, feature-rich) \\
+    \texttt{https://www.texstudio.org/}
+    \item \textbf{VS Code} with LaTeX Workshop extension \\
+    \texttt{https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop}
+    \item \textbf{JetBrains IDEs} (IntelliJ, PyCharm, etc.) with TeXiFy IDEA plugin \\
+    \texttt{https://plugins.jetbrains.com/plugin/9473-texify-idea}
+\end{itemize}
+
+\textbf{Note:} Most modern editors provide features like syntax highlighting, auto-completion, integrated PDF preview, and one-click compilation. Overleaf is particularly popular for beginners because it requires no local installation and handles compilation automatically.
+
+\subsection{Templates and Document Classes}
+
+You don't have to start from scratch! There's a vast ecosystem of pre-made \LaTeX{} templates available for virtually any document type:
+
+\begin{itemize}
+    \item \textbf{Resumes and CVs} - Professional templates with various styles
+    \item \textbf{Academic papers and journal articles} - Many journals provide their own \LaTeX{} templates for article submissions
+    \item \textbf{Reports and theses} - University-specific thesis templates, technical reports
+    \item \textbf{Presentations and slide decks} - The \texttt{beamer} document class creates professional presentations (yes, \LaTeX{} can make slides!)
+    \item \textbf{Books and manuscripts} - Complete book layouts with chapters, indices, bibliographies
+    \item \textbf{Posters} - Academic conference posters
+    \item \textbf{Letters and formal documents} - Business letters, cover letters
+\end{itemize}
+
+\subsubsection{Where to Find Templates}
+
+\textbf{Template Galleries:}
+\begin{itemize}
+    \item \textbf{Overleaf Templates} - \texttt{https://www.overleaf.com/latex/templates}
+    \item \textbf{LaTeX Templates} - \texttt{https://www.latextemplates.com/}
+    \item \textbf{CTAN (Comprehensive TeX Archive Network)} - \texttt{https://www.ctan.org/}
+\end{itemize}
+
+\textbf{Journal-Specific Templates:}
+Many academic journals and conferences provide official \LaTeX{} templates for submissions. Check the journal's ``Author Guidelines'' or ``Submission Instructions'' page. Examples include:
+\begin{itemize}
+    \item IEEE (Institute of Electrical and Electronics Engineers)
+    \item ACM (Association for Computing Machinery)
+    \item Springer, Elsevier, Nature, Science journals
+    \item Conference proceedings (NeurIPS, CVPR, ICML, etc.)
+\end{itemize}
+
+Using the journal's template ensures your submission meets their formatting requirements automatically!
+
+\newpage
+\section{Gotchas Part I}
+\label{sec:gotchas1}
+
+Now that we've seen some \LaTeX{} in action, let's highlight some common gotchas that trip up beginners:
+
+\subsection{Quotation Marks}
+In \LaTeX{}, you \textbf{cannot} use the standard keyboard " character for quotation marks. Instead:
+\begin{itemize}
+    \item Use two backticks \texttt{``} for opening quotes: ``like this''
+    \item Use two single quotes \texttt{''} for closing quotes
+    \item Wrong: "This looks bad"
+    \item Right: ``This looks good''
+\end{itemize}
+
+Single quotes work similarly: use \texttt{`} for opening and \texttt{'} for closing: `single quotes'.
+
+\subsection{Special Characters That Need Escaping}
+Several characters have special meaning in \LaTeX{} and must be escaped with a backslash:
+\begin{itemize}
+    \item \texttt{\$} for math mode: use \texttt{\textbackslash\$} to get: \$
+    \item \texttt{\%} for comments: use \texttt{\textbackslash\%} to get: \%
+    \item \texttt{\&} for table alignment: use \texttt{\textbackslash\&} to get: \&
+    \item \texttt{\#} for parameters: use \texttt{\textbackslash\#} to get: \#
+    \item \texttt{\_} for subscripts: use \texttt{\textbackslash\_} to get: \_
+    \item \texttt{\{} and \texttt{\}} for grouping: use \texttt{\textbackslash\{} and \texttt{\textbackslash\}} to get: \{ \}
+\end{itemize}
+
+\subsection{The Backslash Itself}
+Ironically, the backslash \texttt{\textbackslash} is the hardest character to type! You \textbf{cannot} use \texttt{\textbackslash\textbackslash} in normal text (that creates a line break). Instead, use the \texttt{\textbackslash textbackslash} command to produce: \textbackslash
+
+\subsection{Labels and References}
+\LaTeX{} allows you to label sections, figures, tables, and equations, then reference them by label instead of hard-coding numbers. This is crucial because if you add content, the numbers automatically update!
+
+\textbf{Best practice for label names:}
+\begin{itemize}
+    \item Use prefixes to identify the type: \texttt{sec:}, \texttt{fig:}, \texttt{tab:}, \texttt{eq:}
+    \item Examples: \texttt{\textbackslash label\{sec:intro\}}, \texttt{\textbackslash label\{fig:diagram\}}, \texttt{\textbackslash label\{tab:results\}}
+    \item Reference with: \texttt{\textbackslash ref\{sec:intro\}} to get the number
+\end{itemize}
+
+\begin{keypoint}
+\textbf{Best Practice: Always Use Labels and References}
+
+\textbf{Never} say ``the figure below'', ``the table above'', ``as shown in the diagram on page 5'', or ``see section 3''. Instead, \textbf{always} use \texttt{\textbackslash ref} to reference:
+
+\begin{itemize}
+    \item \textbf{Sections:} ``As discussed in Section~\texttt{\textbackslash ref\{sec:intro\}}...''
+    \item \textbf{Figures:} ``Figure~\texttt{\textbackslash ref\{fig:plot\}} shows...''
+    \item \textbf{Tables:} ``The results in Table~\texttt{\textbackslash ref\{tab:data\}} indicate...''
+    \item \textbf{Equations:} ``From Equation~\texttt{\textbackslash ref\{eq:newton\}} we can derive...''
+    \item \textbf{TikZ Diagrams:} ``The architecture in Figure~\texttt{\textbackslash ref\{fig:architecture\}}...''
+\end{itemize}
+
+\textbf{Why this matters:}
+\begin{itemize}
+    \item \LaTeX{} automatically numbers everything and updates references when you add/remove content
+    \item Readers can easily find what you're referring to
+    \item Your document remains correct even if content moves to different pages
+    \item It looks professional and is the standard in academic and technical writing
+\end{itemize}
+
+\textbf{Pro tip:} Use the tilde (\textasciitilde) for a non-breaking space: \texttt{Figure\textasciitilde\textbackslash ref\{fig:plot\}} prevents ``Figure'' and the number from being separated across lines.
+\end{keypoint}
+
+\textbf{Important:} You often need to compile \textbf{twice} for labels and references to resolve correctly:
+\begin{itemize}
+    \item First compilation: \LaTeX{} writes label information to auxiliary files
+    \item Second compilation: \LaTeX{} reads those files and resolves the references
+    \item If you see ``??'' where a reference should be, compile again!
+\end{itemize}
+
+We'll see this in action in the next section!
+
+\subsection{List Spacing}
+By default, \LaTeX{} adds a lot of vertical space between list items. This is fine for short lists, but can make longer lists look too spread out and waste space.
+
+We have reduced the list spacing using the \texttt{enumitem} package in the preamble (around line 57-59):
+
+\begin{verbatim}
+\usepackage{enumitem}
+\setlist{itemsep=0pt, parsep=0pt}
+\end{verbatim}
+
+\begin{experiment}
+\textbf{List Spacing Experiment:} In the preamble (around line 57-59), try commenting out the \texttt{enumitem} package lines to see the default (much looser) list spacing that \LaTeX{} uses. Compare how the lists throughout the document look with and without this setting.
+\end{experiment}
+
+% ============================================================================
+% SECTIONS
+% ============================================================================
+% LaTeX provides a hierarchy of section commands to organize your document
+% Sections are automatically numbered and appear in the table of contents
+% The hierarchy (from highest to lowest) is:
+%   \section{}
+%   \subsection{}
+%   \subsubsection{}
+%   \paragraph{}
+%   \subparagraph{}
+
+\newpage
+\section{Sections}
+
+\LaTeX{} provides a hierarchy of section commands to organize your document into logical parts. Sections are \textbf{automatically numbered} and appear in the table of contents.
+
+\subsection{Section Hierarchy}
+
+The section hierarchy from highest to lowest level is:
+
+\begin{enumerate}
+    \item \texttt{\textbackslash section\{\}} - Top-level sections (like this one: ``Sections'')
+    \item \texttt{\textbackslash subsection\{\}} - Subdivisions within sections (like ``Section Hierarchy'')
+    \item \texttt{\textbackslash subsubsection\{\}} - Further subdivisions
+    \item \texttt{\textbackslash paragraph\{\}} - Fourth level of hierarchy
+    \item \texttt{\textbackslash subparagraph\{\}} - Fifth and deepest level
+\end{enumerate}
+
+Each level is automatically numbered relative to its parent. For example, the second subsection in section 3 would be numbered 3.2.
+
+\textbf{Key benefits:}
+\begin{itemize}
+    \item Automatic numbering - \LaTeX{} handles all the numbering for you
+    \item Automatic table of contents - All sections appear in the TOC
+    \item Easy reordering - Add, remove, or move sections and all numbers update automatically
+    \item Cross-referencing - Use \texttt{\textbackslash label} and \texttt{\textbackslash ref} to reference sections by number
+\end{itemize}
+
+\subsection{Section Examples}
+
+Below are examples of each level in the hierarchy:
+
+\subsection{Subsections}
+Subsections divide sections into smaller topics.
+
+\subsubsection{Subsubsections}
+You can go even deeper with subsubsections.
+
+\paragraph{Paragraphs}
+Paragraphs are the fourth level of hierarchy. They're typically used for very detailed organization.
+
+\subparagraph{Subparagraphs}
+Subparagraphs are the fifth and deepest level of the standard hierarchy.
+
+\subsection{Another Subsection}
+You can have multiple subsections within a section.
+
+\begin{experiment}
+In the source code just below this box, there's a commented-out section called ``Middle Section''. Try uncommenting it and recompiling TWICE (once to update section numbers, once to update references). Notice how:
+\begin{itemize}
+    \item The table of contents automatically updates
+    \item Section numbers automatically renumber
+    \item The reference to Section~\ref{sec:another} still points to the right section, even though its number changed!
+\end{itemize}
+\end{experiment}
+
+% EXPERIMENT: Uncomment the section below and recompile TWICE (once to update numbers,
+% once to update references). Notice how:
+%   - The table of contents automatically updates
+%   - Section numbers automatically renumber
+%   - The reference to sec:another still points to the correct section number!
+%
+% \section{Middle Section}
+% This is a new section inserted in the middle. Watch how everything updates automatically!
+
+\newpage
+\section{Another Section}
+\label{sec:another}
+Here's a second top-level section to demonstrate the hierarchy. Notice the \texttt{\textbackslash label\{sec:another\}} command after the section title - this lets us reference this section by name instead of hard-coding the number.
+
+Right now, this is Section~\ref{sec:another}. If you uncomment the ``Middle Section'' above and recompile twice, this reference will automatically update to the new section number, demonstrating the power of \LaTeX{}'s automatic numbering and cross-referencing system!
+
+% ============================================================================
+% LISTS
+% ============================================================================
+% LaTeX provides several list environments for organizing information
+
+\newpage
+\section{Lists}
+
+We've already seen the \texttt{itemize} environment in previous sections - it creates bulleted lists. \LaTeX{} provides several types of lists:
+
+\subsection{Itemize (Bulleted Lists)}
+The \texttt{itemize} environment creates bulleted lists:
+\begin{itemize}
+    \item First item
+    \item Second item
+    \item Third item
+        \begin{itemize}
+            \item Nested item
+            \item Another nested item
+        \end{itemize}
+    \item Fourth item
+\end{itemize}
+
+\subsection{Enumerate (Numbered Lists)}
+The \texttt{enumerate} environment creates numbered lists:
+\begin{enumerate}
+    \item First step
+    \item Second step
+    \item Third step
+        \begin{enumerate}
+            \item Nested step
+            \item Another nested step
+        \end{enumerate}
+    \item Fourth step
+\end{enumerate}
+
+\subsection{Description (Definition Lists)}
+The \texttt{description} environment creates lists with custom labels:
+\begin{description}
+    \item[LaTeX] A document preparation system
+    \item[TeX] The underlying typesetting engine
+    \item[PDF] Portable Document Format - the usual output
+    \item[Compiler] The program that converts .tex files to PDF
+\end{description}
+
+\textbf{Note:} All list environments can be nested within each other, and \LaTeX{} automatically handles the indentation and numbering/bullet styles!
+
+% ============================================================================
+% QUOTES AND BLOCK QUOTES
+% ============================================================================
+% LaTeX provides environments for formatting quotations
+
+\newpage
+\section{Quotes and Block Quotes}
+
+\LaTeX{} provides special environments for formatting quotations. These environments automatically handle indentation and spacing to visually distinguish quoted text from the main content.
+
+\subsection{Inline Quotes}
+
+For short quotations within a paragraph, use the proper quotation marks (double backticks to open \texttt{``} and double apostrophes to close \texttt{''}):
+
+As Einstein said, ``Imagination is more important than knowledge.''
+
+\subsection{The \texttt{quote} Environment}
+
+The \texttt{quote} environment is used for short quotations or a sequence of short quotes separated by blank lines. Both margins are indented:
+
+\begin{quote}
+This is a short quotation using the quote environment. Notice how both the left and right margins are indented, making the quoted text stand out from the surrounding paragraphs.
+\end{quote}
+
+\subsection{The \texttt{quotation} Environment}
+
+The \texttt{quotation} environment is designed for longer quotations that span multiple paragraphs. Like \texttt{quote}, it indents both margins, but it also indents the first line of each paragraph:
+
+\begin{quotation}
+This is the first paragraph of a longer quotation. The quotation environment is ideal for extended passages that contain multiple paragraphs.
+
+This is the second paragraph. Notice how the first line of this paragraph is indented, just like regular paragraphs in the document. This helps maintain the visual structure of the original text.
+
+The quotation environment is commonly used in academic writing when citing lengthy passages from sources.
+\end{quotation}
+
+\subsection{The \texttt{verbatim} Environment}
+
+The \texttt{verbatim} environment displays text exactly as typed, preserving all spaces, line breaks, and special characters. This is essential for showing code, command-line output, or any text where formatting must be preserved literally:
+
+\begin{verbatim}
+def hello_world():
+    print("Hello, World!")
+
+# Special characters like $ % & # _ { } work fine here
+# No need to escape them!
+\end{verbatim}
+
+Everything inside \texttt{verbatim} is displayed in a monospace (typewriter) font, and \LaTeX{} commands are \textbf{not} processed - they appear as literal text. This makes it perfect for displaying code snippets or showing \LaTeX{} commands themselves (as we've done throughout this document).
+
+\subsection{Choosing the Right Environment}
+
+\begin{itemize}
+    \item Use \texttt{quote} for short quotations (single paragraph or a few short lines)
+    \item Use \texttt{quotation} for longer quotations with multiple paragraphs
+    \item Use \texttt{verbatim} for code, command-line output, or any text that must be displayed exactly as typed
+    \item For very short quotes, just use proper quotation marks inline
+\end{itemize}
+
+% ============================================================================
+% EQUATIONS
+% ============================================================================
+% LaTeX excels at typesetting mathematical equations
+
+\newpage
+\section{Equations}
+\label{sec:equations}
+
+One of \LaTeX{}'s greatest strengths is typesetting mathematics. Here are some examples:
+
+\subsection{Inline Math}
+You can include math inline with text using \texttt{\$...\$}: The quadratic formula is $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+
+\subsection{Display Math}
+For standalone equations, use \texttt{\$\$...\$\$} or the \texttt{equation} environment:
+
+$$E = mc^2$$
+
+This famous equation from Einstein's theory of special relativity \cite{einstein1905} shows the equivalence of mass and energy.
+
+\subsection{Ordinary Differential Equations (ODEs)}
+Here's a first-order ODE:
+\begin{equation}
+\frac{dy}{dt} + p(t)y = q(t)
+\end{equation}
+
+And a second-order ODE (simple harmonic oscillator):
+\begin{equation}
+\frac{d^2x}{dt^2} + \omega^2 x = 0
+\end{equation}
+
+\subsection{Partial Differential Equations (PDEs)}
+The heat equation:
+\begin{equation}
+\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}
+\end{equation}
+
+The wave equation:
+\begin{equation}
+\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}
+\end{equation}
+
+Laplace's equation:
+\begin{equation}
+\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0
+\end{equation}
+
+\subsection{Sums and Products}
+Summation notation:
+\begin{equation}
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+\end{equation}
+
+Product notation:
+\begin{equation}
+\prod_{i=1}^{n} i = n!
+\end{equation}
+
+\subsection{Integrals}
+Definite integral:
+\begin{equation}
+\int_{0}^{\infty} e^{-x^2} dx = \frac{\sqrt{\pi}}{2}
+\end{equation}
+
+Multiple integrals:
+\begin{equation}
+\iiint_{V} f(x,y,z) \, dV
+\end{equation}
+
+\subsection{Logarithms and Exponentials}
+Natural logarithm and exponential:
+\begin{equation}
+\ln(e^x) = x, \quad e^{\ln(x)} = x
+\end{equation}
+
+Euler's identity (using $e$, $\pi$, and imaginary unit $i$):
+\begin{equation}
+e^{i\pi} + 1 = 0
+\end{equation}
+
+\subsection{Trigonometric Functions}
+Basic trig identity:
+\begin{equation}
+\sin^2(\theta) + \cos^2(\theta) = 1
+\end{equation}
+
+Euler's formula:
+\begin{equation}
+e^{ix} = \cos(x) + i\sin(x)
+\end{equation}
+
+\subsection{Constrained Optimization}
+Lagrangian with constraints:
+\begin{equation}
+\mathcal{L}(x, \lambda) = f(x) + \sum_{i=1}^{m} \lambda_i g_i(x)
+\end{equation}
+
+Subject to constraints:
+\begin{equation}
+\begin{aligned}
+\text{minimize} \quad & f(x) \\
+\text{subject to} \quad & g_i(x) \leq 0, \quad i = 1, \ldots, m \\
+& h_j(x) = 0, \quad j = 1, \ldots, p
+\end{aligned}
+\end{equation}
+
+Optimization operators:
+\begin{equation}
+x^* = \arg\max_{x \in \mathcal{X}} f(x), \quad y^* = \arg\min_{y \in \mathcal{Y}} g(y)
+\end{equation}
+
+Maximum and minimum values:
+\begin{equation}
+f_{\max} = \max_{x} f(x), \quad f_{\min} = \min_{x} f(x)
+\end{equation}
+
+\subsection{Greek Letters}
+Greek letters are commonly used in mathematics. Here are some examples:
+
+Lowercase: $\alpha, \beta, \gamma, \delta, \epsilon, \zeta, \eta, \theta, \iota, \kappa, \lambda, \mu, \nu, \xi, \pi, \rho, \sigma, \tau, \upsilon, \phi, \chi, \psi, \omega$
+
+Uppercase: $\Gamma, \Delta, \Theta, \Lambda, \Xi, \Pi, \Sigma, \Upsilon, \Phi, \Psi, \Omega$
+
+\subsection{Special Functions}
+Dirac delta function:
+\begin{equation}
+\int_{-\infty}^{\infty} f(x) \delta(x - x_0) dx = f(x_0)
+\end{equation}
+
+The Dirac delta has the property:
+\begin{equation}
+\delta(x) = \begin{cases}
+\infty & \text{if } x = 0 \\
+0 & \text{if } x \neq 0
+\end{cases}, \quad \int_{-\infty}^{\infty} \delta(x) dx = 1
+\end{equation}
+
+\subsection{Vector Calculus}
+Vectors with arrows:
+\begin{equation}
+\vec{v} = v_x \hat{i} + v_y \hat{j} + v_z \hat{k}
+\end{equation}
+
+Gradient (del operator):
+\begin{equation}
+\nabla f = \frac{\partial f}{\partial x}\hat{i} + \frac{\partial f}{\partial y}\hat{j} + \frac{\partial f}{\partial z}\hat{k}
+\end{equation}
+
+Divergence:
+\begin{equation}
+\nabla \cdot \vec{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}
+\end{equation}
+
+Curl:
+\begin{equation}
+\nabla \times \vec{F} = \left(\frac{\partial F_z}{\partial y} - \frac{\partial F_y}{\partial z}\right)\hat{i} + \left(\frac{\partial F_x}{\partial z} - \frac{\partial F_z}{\partial x}\right)\hat{j} + \left(\frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}\right)\hat{k}
+\end{equation}
+
+Laplacian:
+\begin{equation}
+\nabla^2 f = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}
+\end{equation}
+
+\subsection{Quantum Mechanics}
+Time-dependent Schrödinger equation:
+\begin{equation}
+i\hbar \frac{\partial \Psi}{\partial t} = \hat{H}\Psi
+\end{equation}
+
+Time-independent Schrödinger equation:
+\begin{equation}
+\hat{H}\psi = E\psi
+\end{equation}
+
+Expectation value of an operator:
+\begin{equation}
+\langle \hat{A} \rangle = \int_{-\infty}^{\infty} \Psi^* \hat{A} \Psi \, dx
+\end{equation}
+
+Bra-ket notation (Dirac notation):
+\begin{equation}
+|\psi\rangle \text{ (ket)}, \quad \langle\phi| \text{ (bra)}, \quad \langle\phi|\psi\rangle \text{ (inner product)}
+\end{equation}
+
+Expectation value in bra-ket notation:
+\begin{equation}
+\langle \hat{A} \rangle = \langle\psi|\hat{A}|\psi\rangle
+\end{equation}
+
+Outer product and projection operator:
+\begin{equation}
+|\psi\rangle\langle\phi|, \quad \hat{P} = |\psi\rangle\langle\psi|
+\end{equation}
+
+Completeness relation:
+\begin{equation}
+\sum_{n} |n\rangle\langle n| = \hat{I}
+\end{equation}
+
+Matrix element:
+\begin{equation}
+A_{mn} = \langle m|\hat{A}|n\rangle
+\end{equation}
+
+\subsection{Advanced Linear Algebra}
+Matrix multiplication:
+\begin{equation}
+\mathbf{C} = \mathbf{A}\mathbf{B}, \quad C_{ij} = \sum_{k=1}^{n} A_{ik}B_{kj}
+\end{equation}
+
+Eigenvalue equation:
+\begin{equation}
+\mathbf{A}\vec{v} = \lambda\vec{v}
+\end{equation}
+
+Matrix determinant and trace:
+\begin{equation}
+\det(\mathbf{A}) = \sum_{\sigma \in S_n} \text{sgn}(\sigma) \prod_{i=1}^{n} a_{i,\sigma(i)}, \quad \text{tr}(\mathbf{A}) = \sum_{i=1}^{n} a_{ii}
+\end{equation}
+
+Singular Value Decomposition:
+\begin{equation}
+\mathbf{A} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^T
+\end{equation}
+
+Inner product and norm:
+\begin{equation}
+\langle \vec{u}, \vec{v} \rangle = \vec{u}^T \vec{v}, \quad \|\vec{v}\| = \sqrt{\langle \vec{v}, \vec{v} \rangle}
+\end{equation}
+
+\subsection{Gradient Descent and Chain Rule}
+
+The chain rule for composite functions:
+\begin{equation}
+\frac{d}{dx}f(g(x)) = f'(g(x)) \cdot g'(x)
+\end{equation}
+
+Multivariable chain rule:
+\begin{equation}
+\frac{\partial f}{\partial x_i} = \sum_{j} \frac{\partial f}{\partial y_j} \frac{\partial y_j}{\partial x_i}
+\end{equation}
+
+Gradient descent update rule:
+\begin{equation}
+\theta_{t+1} = \theta_t - \eta \nabla_\theta J(\theta_t)
+\end{equation}
+
+where $\theta$ are the parameters, $\eta$ is the learning rate, and $J(\theta)$ is the loss function.
+
+Stochastic gradient descent with mini-batch:
+\begin{equation}
+\theta_{t+1} = \theta_t - \eta \frac{1}{|B|} \sum_{i \in B} \nabla_\theta \ell(f(x_i; \theta_t), y_i)
+\end{equation}
+
+Gradient of a neural network layer (backpropagation):
+\begin{equation}
+\frac{\partial \mathcal{L}}{\partial w_{ij}} = \frac{\partial \mathcal{L}}{\partial a_j} \frac{\partial a_j}{\partial z_j} \frac{\partial z_j}{\partial w_{ij}} = \delta_j x_i
+\end{equation}
+
+\textbf{Note:} The \texttt{equation} environment automatically numbers equations. Use \texttt{equation*} (requires \texttt{amsmath} package) to suppress numbering. The \texttt{aligned} environment (from \texttt{amsmath}) is useful for multi-line equations.
+
+\newpage
+\section{Gotchas Part II}
+\label{sec:gotchas2}
+
+Before we dive into tables and figures, let's discuss one of \LaTeX{}'s most notorious pain points: \textbf{float placement}.
+
+\subsection{The Float Placement Problem}
+
+Tables and figures in \LaTeX{} are ``floats'' - they don't necessarily appear exactly where you put them in your source code. \LaTeX{} tries to place them in locations that look good typographically, which often means moving them to the top or bottom of a page, or even to a different page entirely.
+
+\textbf{Why this happens:}
+\begin{itemize}
+    \item \LaTeX{} tries to avoid large white spaces on pages
+    \item It tries to keep text flowing smoothly
+    \item It follows typographic rules about where floats should go
+\end{itemize}
+
+\textbf{Common frustrations:}
+\begin{itemize}
+    \item Your figure appears several pages after where you referenced it
+    \item Figures appear in a different order than you intended
+    \item All your figures pile up at the end of a section or chapter
+    \item You can't get a figure to appear exactly where you want it
+    \item Figures end up in comically bad positions (see Appendix~\ref{sec:silly-figures} for real-world examples)
+\end{itemize}
+
+\subsection{Forcing Placement (And Why It Can Backfire)}
+
+You can use placement specifiers like \texttt{[h]} (here), \texttt{[t]} (top), \texttt{[b]} (bottom), or \texttt{[H]} (force here) to control float placement. However:
+
+\textbf{Problems with forcing placement:}
+\begin{itemize}
+    \item Using \texttt{[H]} can create large ugly white spaces
+    \item It can cause figures to overflow page boundaries
+    \item It defeats \LaTeX{}'s sophisticated layout algorithms
+    \item It can make your document look unprofessional
+\end{itemize}
+
+For humorous real-world examples of what can go wrong with float placement, see Appendix~\ref{sec:silly-figures}.
+
+\textbf{Best practices:}
+\begin{itemize}
+    \item Use labels and references (like \texttt{\textbackslash ref\{fig:myplot\}}) instead of saying ``the figure below''
+    \item Trust \LaTeX{}'s placement most of the time
+    \item Only force placement when absolutely necessary
+    \item Use \texttt{[htbp]} to give \LaTeX{} multiple options
+\end{itemize}
+
+\subsection{Long Tables That Span Multiple Pages}
+
+Regular tables are floats and cannot split across pages. If you have a long table that needs to span multiple pages, you'll need to use the \texttt{longtable} package instead of the regular \texttt{table} environment.
+
+\textbf{Key difference:}
+\begin{itemize}
+    \item \texttt{table} environment: Float that must fit on one page
+    \item \texttt{longtable} environment: Not a float, can split across pages automatically
+\end{itemize}
+
+We'll see examples of both regular tables and longtables in the next section!
+
+% ============================================================================
+% TABLES
+% ============================================================================
+% LaTeX provides powerful tools for creating tables
+
+\newpage
+\section{Tables}
+
+Tables in \LaTeX{} are created using the \texttt{tabular} environment for the table content, typically wrapped in a \texttt{table} environment for captions, labels, and float placement.
+
+\subsection{Basic Table Structure}
+
+A basic table consists of:
+\begin{itemize}
+    \item \texttt{table} environment - Makes the table a float with caption and label
+    \item \texttt{tabular} environment - Defines the actual table structure
+    \item Column specifications - Define alignment (l=left, c=center, r=right)
+    \item \texttt{\&} - Separates columns
+    \item \texttt{\textbackslash\textbackslash} - Ends a row
+    \item \texttt{\textbackslash hline} - Adds horizontal lines
+\end{itemize}
+
+\subsection{Simple Table Example}
+
+Here's a simple table showing some programming languages:
+
+\begin{table}[htbp]  % Try changing to [H] in the experiment below!
+\centering
+\begin{tabular}{|l|c|r|}
+\hline
+\textbf{Language} & \textbf{Year} & \textbf{Paradigm} \\
+\hline
+Python & 1991 & Multi-paradigm \\
+Java & 1995 & Object-oriented \\
+C & 1972 & Procedural \\
+Haskell & 1990 & Functional \\
+\hline
+\end{tabular}
+\caption{Popular programming languages and their characteristics}
+\label{tab:languages}
+\end{table}
+
+Notice how we can reference Table~\ref{tab:languages} using its label. The table may not appear exactly here - \LaTeX{} will place it where it looks best!
+
+\subsection{Captions and Labels}
+
+\textbf{Captions:} Use \texttt{\textbackslash caption\{...\}} to add a descriptive title to your table. The caption is automatically numbered.
+
+\textbf{Labels:} Use \texttt{\textbackslash label\{tab:name\}} after the caption to create a reference point. Then use \texttt{\textbackslash ref\{tab:name\}} to reference the table number in your text.
+
+\textbf{Best practice:} Always use the \texttt{tab:} prefix for table labels to distinguish them from figure labels (\texttt{fig:}) and section labels (\texttt{sec:}).
+
+\begin{experiment}
+\textbf{Float Placement Experiment:} In the table above (around line 1030), try changing \texttt{[htbp]} to \texttt{[H]} (requires \texttt{\textbackslash usepackage\{float\}} in the preamble). Recompile and see how it affects placement. Then try \texttt{[t]} or \texttt{[b]} to see different behaviors.
+
+\textbf{Note:} You'll need to add \texttt{\textbackslash usepackage\{float\}} to the preamble to use \texttt{[H]}.
+\end{experiment}
+
+\subsection{More Complex Table}
+
+Here's a table with different column alignments and no vertical lines (a cleaner modern style):
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccr}
+\hline
+\textbf{Algorithm} & \textbf{Time Complexity} & \textbf{Space Complexity} & \textbf{Stable?} \\
+\hline
+Bubble Sort & $O(n^2)$ & $O(1)$ & Yes \\
+Quick Sort & $O(n \log n)$ & $O(\log n)$ & No \\
+Merge Sort & $O(n \log n)$ & $O(n)$ & Yes \\
+Heap Sort & $O(n \log n)$ & $O(1)$ & No \\
+\hline
+\end{tabular}
+\caption{Comparison of sorting algorithms}
+\label{tab:sorting}
+\end{table}
+
+Table~\ref{tab:sorting} shows how you can include math notation in tables using inline math mode.
+
+\subsection{Long Tables That Span Multiple Pages}
+
+For tables that are too long to fit on a single page, use the \texttt{longtable} package. Unlike regular tables, longtables are \textbf{not floats} - they appear exactly where you place them and can break across pages.
+
+\textbf{Key differences from regular tables:}
+\begin{itemize}
+    \item No \texttt{table} environment - just use \texttt{longtable} directly
+    \item Can specify headers that repeat on each page
+    \item Can specify footers for page breaks
+    \item Cannot use placement specifiers like \texttt{[htbp]} (not a float)
+    \item Use \texttt{\textbackslash caption} inside the longtable environment
+\end{itemize}
+
+Here's an example of a longtable that spans multiple pages. Notice how the header row repeats on each page:
+
+\begin{longtable}{|c|l|p{9cm}|}
+\caption{Common \LaTeX{} Commands and Their Descriptions} \label{tab:commands} \\
+\hline
+\textbf{No.} & \textbf{Command} & \textbf{Description} \\
+\hline
+\endfirsthead
+
+\multicolumn{3}{c}%
+{\tablename\ \thetable\ -- \textit{Continued from previous page}} \\
+\hline
+\textbf{No.} & \textbf{Command} & \textbf{Description} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{3}{r}{\textit{Continued on next page}} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+1 & \texttt{\textbackslash documentclass} & Defines the document type (article, book, report, etc.) \\
+\hline
+2 & \texttt{\textbackslash usepackage} & Imports a package to add functionality \\
+\hline
+3 & \texttt{\textbackslash begin\{document\}} & Starts the document content \\
+\hline
+4 & \texttt{\textbackslash end\{document\}} & Ends the document \\
+\hline
+5 & \texttt{\textbackslash section} & Creates a numbered section \\
+\hline
+6 & \texttt{\textbackslash subsection} & Creates a numbered subsection \\
+\hline
+7 & \texttt{\textbackslash subsubsection} & Creates a numbered subsubsection \\
+\hline
+8 & \texttt{\textbackslash textbf} & Makes text bold \\
+\hline
+9 & \texttt{\textbackslash textit} & Makes text italic \\
+\hline
+10 & \texttt{\textbackslash texttt} & Makes text monospace (typewriter font) \\
+\hline
+11 & \texttt{\textbackslash emph} & Emphasizes text (usually italic) \\
+\hline
+12 & \texttt{\textbackslash label} & Creates a label for cross-referencing \\
+\hline
+13 & \texttt{\textbackslash ref} & References a labeled item by number \\
+\hline
+14 & \texttt{\textbackslash cite} & Cites a bibliography entry \\
+\hline
+15 & \texttt{\textbackslash footnote} & Creates a footnote \\
+\hline
+16 & \texttt{\textbackslash item} & Creates an item in a list \\
+\hline
+17 & \texttt{\textbackslash includegraphics} & Includes an image file \\
+\hline
+18 & \texttt{\textbackslash caption} & Adds a caption to a figure or table \\
+\hline
+19 & \texttt{\textbackslash tableofcontents} & Generates table of contents \\
+\hline
+20 & \texttt{\textbackslash listoffigures} & Generates list of figures \\
+\hline
+21 & \texttt{\textbackslash listoftables} & Generates list of tables \\
+\hline
+22 & \texttt{\textbackslash newpage} & Forces a page break \\
+\hline
+23 & \texttt{\textbackslash maketitle} & Generates the title page \\
+\hline
+24 & \texttt{\textbackslash author} & Sets the document author \\
+\hline
+25 & \texttt{\textbackslash title} & Sets the document title \\
+\hline
+26 & \texttt{\textbackslash date} & Sets the document date \\
+\hline
+27 & \texttt{\textbackslash newcommand} & Defines a custom command \\
+\hline
+28 & \texttt{\textbackslash renewcommand} & Redefines an existing command \\
+\hline
+29 & \texttt{\textbackslash newenvironment} & Defines a custom environment \\
+\hline
+30 & \texttt{\textbackslash centering} & Centers content \\
+\hline
+31 & \texttt{\textbackslash raggedright} & Left-aligns content \\
+\hline
+32 & \texttt{\textbackslash raggedleft} & Right-aligns content \\
+\hline
+33 & \texttt{\textbackslash hline} & Adds horizontal line in tables \\
+\hline
+34 & \texttt{\textbackslash vspace} & Adds vertical space \\
+\hline
+35 & \texttt{\textbackslash hspace} & Adds horizontal space \\
+\hline
+36 & \texttt{\textbackslash par} & Starts a new paragraph \\
+\hline
+37 & \texttt{\textbackslash noindent} & Suppresses paragraph indentation \\
+\hline
+38 & \texttt{\textbackslash LaTeX} & Produces the \LaTeX{} logo \\
+\hline
+39 & \texttt{\textbackslash TeX} & Produces the \TeX{} logo \\
+\hline
+40 & \texttt{\textbackslash today} & Inserts today's date \\
+\hline
+\end{longtable}
+
+Notice how Table~\ref{tab:commands} automatically breaks across pages and repeats the header on each page. The longtable also shows ``Continued from previous page'' at the top and ``Continued on next page'' at the bottom when it spans multiple pages.
+
+\subsection{Table Tips and Best Practices}
+
+\begin{itemize}
+    \item \textbf{Keep it simple:} Avoid excessive lines and decorations
+    \item \textbf{Use booktabs:} The \texttt{booktabs} package provides professional-looking horizontal rules
+    \item \textbf{Align numbers:} Use right-alignment for numeric columns
+    \item \textbf{Caption placement:} Table captions traditionally go above the table (unlike figures, where they go below)
+    \item \textbf{Reference, don't point:} Always use \texttt{\textbackslash ref\{tab:label\}} instead of saying ``the table below''
+    \item \textbf{Choose float vs. longtable:} Use regular \texttt{table} for short tables, \texttt{longtable} for multi-page tables
+\end{itemize}
+
+% ============================================================================
+% FIGURES AND IMAGES
+% ============================================================================
+% LaTeX provides the figure environment for including images
+
+\newpage
+\section{Figures and Images}
+
+Including images in \LaTeX{} is straightforward using the \texttt{graphicx} package (which we've already imported in the preamble). Images are typically placed in a \texttt{figure} environment, which makes them floats similar to tables.
+
+\textbf{Note:} As discussed in Section~\ref{sec:gotchas2}, float placement can be frustrating. For some humorous real-world examples of figure placement gone wrong, see Appendix~\ref{sec:silly-figures}.
+
+\subsection{Basic Image Inclusion}
+
+The basic structure for including an image is:
+
+\begin{itemize}
+    \item \texttt{figure} environment - Makes the image a float with caption and label
+    \item \texttt{\textbackslash includegraphics} - The command that actually includes the image file
+    \item \texttt{\textbackslash caption} - Adds a descriptive caption below the image
+    \item \texttt{\textbackslash label} - Creates a reference point for cross-referencing
+\end{itemize}
+
+\subsection{Simple Figure Example}
+
+Here's a basic example of including an image:
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/basic_plot.png}
+\caption{A simple plot showing a mathematical function}
+\label{fig:basicplot}
+\end{figure}
+
+Figure~\ref{fig:basicplot} shows how to include an image. Notice that the caption appears \textbf{below} the figure (unlike tables, where captions go above).
+
+\subsection{Image Size and Scaling}
+
+You can control the size of images using optional parameters:
+
+\begin{itemize}
+    \item \texttt{width=0.5\textbackslash textwidth} - Sets width to 50\% of text width
+    \item \texttt{height=3in} - Sets height to 3 inches
+    \item \texttt{scale=0.75} - Scales the image to 75\% of its original size
+    \item \texttt{width=5cm, height=4cm} - Sets both width and height (may distort aspect ratio)
+\end{itemize}
+
+\textbf{Best practice:} Use \texttt{width=} with \texttt{\textbackslash textwidth} to make images scale proportionally with your document's text width.
+
+\subsection{Multiple Images Side by Side}
+
+You can place multiple images side by side using \texttt{minipage} or the \texttt{subfigure} package:
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=0.9\textwidth]{../images/basic_plot.png}
+    \caption{First view}
+    \label{fig:plot1}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=0.9\textwidth]{../images/basic_plot.png}
+    \caption{Second view}
+    \label{fig:plot2}
+\end{minipage}
+\end{figure}
+
+Figures~\ref{fig:plot1} and~\ref{fig:plot2} demonstrate side-by-side placement using minipages.
+
+\subsection{Supported Image Formats}
+
+\LaTeX{} (with pdflatex) supports several image formats:
+
+\begin{itemize}
+    \item \textbf{PNG} - Best for screenshots, diagrams, and images with sharp edges
+    \item \textbf{JPG/JPEG} - Best for photographs and images with gradients
+    \item \textbf{PDF} - Best for vector graphics (scales perfectly at any size)
+    \item \textbf{EPS} - Encapsulated PostScript (requires conversion for pdflatex)
+\end{itemize}
+
+\textbf{Note:} Vector formats (PDF, EPS) are preferred for plots, diagrams, and mathematical figures because they scale without losing quality.
+
+\subsection{Image Paths}
+
+\LaTeX{} looks for images relative to your .tex file location. You can:
+
+\begin{itemize}
+    \item Use relative paths: \texttt{../images/myplot.png}
+    \item Use absolute paths: \texttt{C:/Users/Name/Documents/images/myplot.png}
+    \item Set a graphics path in the preamble: \texttt{\textbackslash graphicspath\{\{images/\}\}}
+\end{itemize}
+
+\begin{experiment}
+\textbf{Float Placement Experiment:} Try changing the placement specifier \texttt{[htbp]} on the figures above to \texttt{[H]} (requires \texttt{\textbackslash usepackage\{float\}}), \texttt{[t]}, or \texttt{[b]} to see how it affects where the figures appear. Remember that figures are floats just like tables!
+\end{experiment}
+
+\subsection{Figure Tips and Best Practices}
+
+\begin{itemize}
+    \item \textbf{Always use captions:} Every figure should have a descriptive caption
+    \item \textbf{Always use labels:} Use the \texttt{fig:} prefix for figure labels
+    \item \textbf{Caption placement:} Figure captions go \textbf{below} the image (tables go above)
+    \item \textbf{Reference, don't point:} Use \texttt{\textbackslash ref\{fig:label\}} instead of ``the figure below''
+    \item \textbf{Use \textbackslash centering:} Center your images within the figure environment
+    \item \textbf{Choose the right format:} Use PNG for screenshots, PDF for plots and diagrams
+    \item \textbf{Size appropriately:} Use \texttt{width=0.5\textbackslash textwidth} or similar for responsive sizing
+    \item \textbf{Trust the float:} Let \LaTeX{} place figures where they look best, use labels to reference them
+\end{itemize}
+
+% ============================================================================
+% TIKZ DIAGRAMS
+% ============================================================================
+% TikZ is a powerful package for creating diagrams directly in LaTeX
+
+\newpage
+\section{TikZ Diagrams}
+\label{sec:tikz}
+
+TikZ is a powerful package for creating high-quality diagrams, flowcharts, and illustrations directly in \LaTeX{}. Unlike external images, TikZ diagrams are created using code, which means they scale perfectly and integrate seamlessly with your document's fonts and style.
+
+\subsection{Why Use TikZ?}
+
+\begin{itemize}
+    \item \textbf{Vector graphics:} TikZ diagrams scale perfectly at any size
+    \item \textbf{Consistent styling:} Uses your document's fonts and can match your color scheme
+    \item \textbf{Precise control:} Position elements exactly where you want them
+    \item \textbf{Mathematical precision:} Perfect for technical diagrams, flowcharts, and graphs
+    \item \textbf{No external tools needed:} Create diagrams directly in your \LaTeX{} source
+\end{itemize}
+
+\subsection{TikZ Basics}
+
+Creating TikZ diagrams involves:
+
+\begin{itemize}
+    \item \textbf{Nodes:} Define points or shapes with \texttt{\textbackslash node}
+    \item \textbf{Paths:} Draw lines, arrows, and curves with \texttt{\textbackslash draw}
+    \item \textbf{Styles:} Define reusable styles for consistent appearance
+    \item \textbf{Coordinates:} Position elements using (x,y) coordinates
+    \item \textbf{Loops:} Use \texttt{\textbackslash foreach} for repetitive patterns
+\end{itemize}
+
+\subsection{System Architecture Diagram}
+
+Here's a TikZ diagram showing a typical three-tier web application architecture:
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    box/.style={rectangle, draw, fill=blue!20, text width=3cm, text centered, minimum height=1.5cm, rounded corners},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Nodes
+\node[box] (client) at (0,0) {\textbf{Web Client}\\ (Browser)};
+\node[box] (server) at (6,0) {\textbf{Backend Server}\\ (API)};
+\node[box] (database) at (12,0) {\textbf{Database}\\ (PostgreSQL)};
+
+% Arrows
+\draw[arrow] (client) -- node[above] {HTTP Requests} (server);
+\draw[arrow] (server) -- node[below] {HTTP Responses} (client);
+\draw[arrow] (server) -- node[above] {SQL Queries} (database);
+\draw[arrow] (database) -- node[below] {Query Results} (server);
+
+% Labels
+\node[below=0.5cm of client] {User Interface};
+\node[below=0.5cm of server] {Business Logic};
+\node[below=0.5cm of database] {Data Storage};
+
+\end{tikzpicture}
+\caption{Three-tier web application architecture}
+\label{fig:architecture}
+\end{figure}
+
+Figure~\ref{fig:architecture} shows how the three components communicate. The web client sends HTTP requests to the backend server, which processes them and queries the database as needed.
+
+\subsection{Neural Network Diagram}
+
+Here's a TikZ diagram showing a densely connected neural network with weights and biases:
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    neuron/.style={circle, draw, fill=orange!30, minimum size=0.8cm},
+    input/.style={circle, draw, fill=green!30, minimum size=0.8cm},
+    output/.style={circle, draw, fill=red!30, minimum size=0.8cm},
+    arrow/.style={->, >=stealth, thin}
+]
+
+% Input layer
+\node[input] (i1) at (0,2) {$x_1$};
+\node[input] (i2) at (0,0) {$x_2$};
+\node[input] (i3) at (0,-2) {$x_3$};
+
+% Hidden layer
+\node[neuron] (h1) at (3,3) {$h_1$};
+\node[neuron] (h2) at (3,1) {$h_2$};
+\node[neuron] (h3) at (3,-1) {$h_3$};
+\node[neuron] (h4) at (3,-3) {$h_4$};
+
+% Output layer
+\node[output] (o1) at (6,1.5) {$y_1$};
+\node[output] (o2) at (6,-0.5) {$y_2$};
+
+% Connections from input to hidden layer
+\foreach \i in {1,2,3} {
+    \foreach \h in {1,2,3,4} {
+        \draw[arrow, gray] (i\i) -- (h\h);
+    }
+}
+
+% Connections from hidden to output layer
+\foreach \h in {1,2,3,4} {
+    \foreach \o in {1,2} {
+        \draw[arrow, gray] (h\h) -- (o\o);
+    }
+}
+
+% Weight labels (examples)
+\node[above, font=\tiny] at (1.5,2.5) {$w_{11}$};
+\node[above, font=\tiny] at (4.5,2.5) {$w'_{11}$};
+
+% Bias labels
+\node[above=0.1cm of h1, font=\tiny] {$b_1$};
+\node[above=0.1cm of o1, font=\tiny] {$b'_1$};
+
+% Layer labels
+\node[below=2.2cm of i2] {\textbf{Input Layer}};
+\node[below=2.5cm of h2] {\textbf{Hidden Layer}};
+\node[below=2.0cm of o1] {\textbf{Output Layer}};
+
+\end{tikzpicture}
+\caption{Densely connected neural network with weights ($w$) and biases ($b$)}
+\label{fig:neuralnet}
+\end{figure}
+
+Figure~\ref{fig:neuralnet} illustrates a fully connected neural network. Each connection between neurons has an associated weight ($w_{ij}$), and each neuron in the hidden and output layers has a bias term ($b_i$). The input layer (green) receives features, the hidden layer (orange) performs transformations, and the output layer (red) produces predictions. Modern architectures like the Transformer \cite{vaswani2017} have revolutionized deep learning by introducing attention mechanisms that go beyond traditional fully connected layers.
+
+\subsection{TikZ Tips and Best Practices}
+
+\begin{itemize}
+    \item \textbf{Define styles:} Use style definitions to keep your code clean and consistent
+    \item \textbf{Use relative positioning:} Position nodes relative to each other with \texttt{above=of}, \texttt{right=of}, etc.
+    \item \textbf{Layer your drawing:} Draw background elements first, foreground elements last
+    \item \textbf{Comment your code:} TikZ code can get complex, so add comments to explain sections
+    \item \textbf{Start simple:} Begin with basic shapes and gradually add complexity
+    \item \textbf{Use libraries:} TikZ has many libraries for specialized diagrams (graphs, trees, circuits, etc.)
+    \item \textbf{Test incrementally:} Build your diagram step by step, compiling frequently
+\end{itemize}
+
+\subsection{Create Your Own TikZ Diagram with an LLM}
+
+Here's a secret: \textbf{All of the TikZ diagrams in this section were generated using simple prompts to a Large Language Model (LLM)} like ChatGPT or Claude. You don't need to memorize TikZ syntax---just describe what you want!
+
+\begin{experiment}
+\textbf{Your Turn: Generate a Custom TikZ Diagram}
+
+Ask an LLM to create a TikZ diagram for you. Be specific about:
+\begin{itemize}
+    \item The shapes you want (circles, rectangles, etc.)
+    \item Directional connections between nodes
+    \item Node colors and labels
+    \item The overall layout and structure
+\end{itemize}
+
+For example, try this prompt: ``Create a TikZ diagram showing a simple machine learning pipeline with data input, preprocessing, model training, and prediction stages. Use different colors for each stage and connect them with arrows.''
+
+Copy the generated TikZ code below and compile to see the result. You can then refine it by asking the LLM to make adjustments!
+\end{experiment}
+
+% TODO: Paste your LLM-generated TikZ code here!
+% Uncomment the lines below and replace with your own diagram
+%
+% \begin{figure}[htbp]
+% \centering
+% \begin{tikzpicture}
+%     % Your TikZ code goes here
+% \end{tikzpicture}
+% \caption{Your custom diagram description}
+% \label{fig:mydiagram}
+% \end{figure}
+%
+% After creating your diagram, reference it in text like this:
+% Figure~\ref{fig:mydiagram} shows...
+%
+% Remember: Always use labels and references for all figures, tables, and diagrams!
+% See the "Labels and References" section in "Gotchas Part I" for best practices.
+
+\newpage
+\section{Citations and Bibliography with biblatex}
+
+Managing citations and bibliographies is one of \LaTeX{}'s most powerful features. Instead of manually formatting references, you store them in a separate \texttt{.bib} file and let \LaTeX{} handle the formatting automatically.
+
+\textbf{Modern Approach:} This tutorial uses \texttt{biblatex}, the modern bibliography system for \LaTeX{}. It offers more features, better Unicode support, and more flexibility than the older BibTeX system.
+
+\begin{keypoint}
+\textbf{KEY POINT: Citations and Bibliography}
+
+\begin{itemize}
+    \item Store references in a \texttt{.bib} file with unique keys
+    \item Use \texttt{\textbackslash cite\{key\}} to cite sources in your text
+    \item \textbf{Modern approach (biblatex):} Add \texttt{\textbackslash usepackage[style=numeric, backend=biber]\{biblatex\}} and \texttt{\textbackslash addbibresource\{file.bib\}} in preamble, then \texttt{\textbackslash printbibliography} at the end
+    \item Compile: \texttt{pdflatex} $\rightarrow$ \texttt{biber} $\rightarrow$ \texttt{pdflatex} $\rightarrow$ \texttt{pdflatex}
+    \item Get bibliography entries from Google Scholar, arXiv, or other academic databases
+    \item Most editors automate the compilation sequence
+    \item Use \texttt{biblatex} for new projects; use traditional BibTeX when required by journals
+\end{itemize}
+\end{keypoint}
+
+\subsection{How biblatex Works}
+
+The \texttt{biblatex} package works with the \texttt{biber} backend to manage bibliographies. Here's the workflow:
+
+\begin{enumerate}
+    \item Add \texttt{\textbackslash usepackage[style=numeric, backend=biber]\{biblatex\}} to your preamble
+    \item Add \texttt{\textbackslash addbibresource\{filename.bib\}} to specify your bibliography file
+    \item Create a \texttt{.bib} file containing your references
+    \item Add \texttt{\textbackslash cite\{key\}} commands in your \texttt{.tex} file where you want citations
+    \item Add \texttt{\textbackslash printbibliography} where you want the bibliography to appear
+    \item Compile with: \texttt{pdflatex} $\rightarrow$ \texttt{biber} $\rightarrow$ \texttt{pdflatex} $\rightarrow$ \texttt{pdflatex}
+\end{enumerate}
+
+\subsection{Setting Up biblatex in Your Document}
+
+To use \texttt{biblatex}, add these lines to your preamble (before \texttt{\textbackslash begin\{document\}}):
+
+\begin{verbatim}
+\usepackage[style=numeric, backend=biber]{biblatex}
+\addbibresource{references.bib}
+\end{verbatim}
+
+The \texttt{style=numeric} option produces numbered citations like [1], [2], etc. Other popular styles include:
+\begin{itemize}
+    \item \texttt{alphabetic} - Author-year labels like [Ein05], [Knu84]
+    \item \texttt{authoryear} - Parenthetical citations like (Einstein, 1905)
+    \item \texttt{ieee} - IEEE style
+    \item \texttt{apa} - APA style (requires additional package)
+\end{itemize}
+
+\subsection{Creating a .bib File}
+
+A \texttt{.bib} file contains bibliographic entries in a structured format. Each entry has a type (article, book, inproceedings, etc.), a unique key, and fields like author, title, year, etc.
+
+Here's an example \texttt{references.bib} file:
+
+\begin{verbatim}
+@article{einstein1905,
+    author = {Albert Einstein},
+    title = {On the Electrodynamics of Moving Bodies},
+    journal = {Annalen der Physik},
+    year = {1905},
+    volume = {17},
+    pages = {891--921}
+}
+
+@book{knuth1984,
+    author = {Donald E. Knuth},
+    title = {The TeXbook},
+    publisher = {Addison-Wesley},
+    year = {1984}
+}
+
+@inproceedings{vaswani2017,
+    author = {Ashish Vaswani and Noam Shazeer and others},
+    title = {Attention Is All You Need},
+    booktitle = {Advances in Neural Information Processing Systems},
+    year = {2017},
+    pages = {5998--6008}
+}
+\end{verbatim}
+
+\textbf{Common Entry Types:}
+\begin{itemize}
+    \item \texttt{@article} - Journal or magazine article
+    \item \texttt{@book} - Published book
+    \item \texttt{@inproceedings} - Conference paper
+    \item \texttt{@phdthesis} - PhD dissertation
+    \item \texttt{@misc} - Catch-all for websites, technical reports, etc.
+\end{itemize}
+
+\subsection{Using Citations in Your Document}
+
+To cite a reference, use the \texttt{\textbackslash cite\{key\}} command with the unique key from your \texttt{.bib} file:
+
+\begin{verbatim}
+Einstein's theory of special relativity \cite{einstein1905}
+revolutionized physics. The Transformer architecture
+\cite{vaswani2017} has become the foundation of modern NLP.
+\end{verbatim}
+
+You can also cite multiple sources at once:
+
+\begin{verbatim}
+Several foundational works \cite{einstein1905, knuth1984, vaswani2017}
+have shaped their respective fields.
+\end{verbatim}
+
+\subsection{Printing the Bibliography}
+
+With \texttt{biblatex}, printing the bibliography is simple. Just add this command where you want the bibliography to appear (typically at the end of your document, before \texttt{\textbackslash end\{document\}}):
+
+\begin{verbatim}
+\printbibliography
+\end{verbatim}
+
+You can also add a custom title:
+
+\begin{verbatim}
+\printbibliography[title={References}]
+\end{verbatim}
+
+Or filter by entry type:
+
+\begin{verbatim}
+\printbibliography[type=article, title={Journal Articles}]
+\printbibliography[type=book, title={Books}]
+\end{verbatim}
+
+\subsection{Compilation Sequence}
+
+To properly generate citations and bibliography with \texttt{biblatex}, you need to compile multiple times:
+
+\begin{verbatim}
+pdflatex mydocument.tex    # First pass: creates .aux file
+biber mydocument           # Process bibliography with biber
+pdflatex mydocument.tex    # Second pass: includes citations
+pdflatex mydocument.tex    # Third pass: resolves references
+\end{verbatim}
+
+\textbf{Why so many passes?}
+\begin{enumerate}
+    \item First \texttt{pdflatex}: Writes citation keys to the \texttt{.aux} file
+    \item \texttt{biber}: Reads the \texttt{.aux} file, extracts citations, formats them according to the style, and creates a \texttt{.bbl} file
+    \item Second \texttt{pdflatex}: Reads the \texttt{.bbl} file and includes formatted citations
+    \item Third \texttt{pdflatex}: Resolves any cross-references that depend on citation numbers
+\end{enumerate}
+
+Most modern editors (like Overleaf, TeXstudio, VS Code with LaTeX Workshop) handle this compilation sequence automatically!
+
+\subsection{Getting Bibliography Entries}
+
+You rarely need to write bibliography entries by hand. Most academic databases provide BibTeX export (which works with both BibTeX and biblatex):
+
+\begin{itemize}
+    \item \textbf{Google Scholar} - Click ``Cite'' below any paper, then select ``BibTeX''
+    \item \textbf{arXiv} - Click ``Export BibTeX Citation'' on any paper's page
+    \item \textbf{IEEE Xplore} - Select papers and export citations in BibTeX format
+    \item \textbf{ACM Digital Library} - Use the ``Export Citation'' feature
+    \item \textbf{DOI} - Use \texttt{https://doi2bib.org/} to convert DOIs to BibTeX
+\end{itemize}
+
+Simply copy the BibTeX entry and paste it into your \texttt{.bib} file!
+
+\subsection{Legacy Alternative: Traditional BibTeX}
+
+While this tutorial uses \texttt{biblatex}, you may encounter older documents that use traditional BibTeX:
+
+\begin{verbatim}
+% Traditional BibTeX approach:
+% In preamble: NO package needed (BibTeX is built-in)
+
+% In document:
+\cite{einstein1905}
+
+% At end of document:
+\bibliographystyle{plain}
+\bibliography{references}
+\end{verbatim}
+
+Compile with: \texttt{pdflatex} $\rightarrow$ \texttt{bibtex} $\rightarrow$ \texttt{pdflatex} $\rightarrow$ \texttt{pdflatex}
+
+Traditional BibTeX is still widely used and supported by most journals and conferences. However, \texttt{biblatex} offers more citation styles, better Unicode support, and more customization options for new projects.
+
+% ============================================================================
+% BIBLIOGRAPHY
+% ============================================================================
+% This document uses biblatex for managing references
+% The references are stored in references.bib
+% We use the 'numeric' style which produces numbered citations like [1], [2], etc.
+% The style was specified in the preamble with \usepackage[style=numeric, backend=biber]{biblatex}
+
+\newpage
+\printbibliography
+
+% ============================================================================
+% APPENDIX
+% ============================================================================
+\newpage
+\appendix
+
+\section{The Comedy of Float Placement: Real-World Examples}
+\label{sec:silly-figures}
+
+One of \LaTeX{}'s most infamous frustrations is float placement---the way figures and tables can end up in unexpected, sometimes comically bad positions. This appendix showcases real screenshots from \LaTeX{} users who were debugging their documents and captured the hilariously frustrating moments when their carefully crafted figures ended up in all the wrong places.
+
+These examples illustrate why understanding float placement (Section~\ref{sec:gotchas2}) is so important, and why using labels and references instead of saying ``the figure below'' is critical.
+
+\subsection{When Floats Go Wild}
+
+The following figures show actual \LaTeX{} compilation results where users struggled with figure placement. Notice how the figures appear far from where they were intended, sometimes creating awkward page layouts, large white spaces, or figures that seem to have a mind of their own.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{../images/silly_figure_placement.png}
+\caption{Example 1: A figure that decided to take a vacation to the wrong page, leaving the author wondering where their carefully referenced image went.}
+\label{fig:silly1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{../images/silly_figure_placement_3.png}
+\caption{Example 2: When \LaTeX{}'s float algorithm creates unexpected page layouts, demonstrating why ``the figure below'' is a dangerous phrase in \LaTeX{} documents.}
+\label{fig:silly2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{../images/silly_figure_placement_4.png}
+\caption{Example 3: Another classic case of float placement frustration, showing how figures can end up in positions that make perfect sense to \LaTeX{}'s algorithm but seem bizarre to human authors.}
+\label{fig:silly3}
+\end{figure}
+
+\subsection{Lessons Learned}
+
+These examples teach us several important lessons:
+
+\begin{itemize}
+    \item \textbf{Always use labels and references:} Never say ``the figure below'' or ``the table above''---use \texttt{\textbackslash ref\{fig:label\}} instead
+    \item \textbf{Trust the algorithm (usually):} \LaTeX{}'s placement algorithm is sophisticated and usually produces good results
+    \item \textbf{Give \LaTeX{} options:} Use \texttt{[htbp]} to give \LaTeX{} multiple placement options
+    \item \textbf{Don't force it:} Using \texttt{[H]} to force placement can create worse problems than it solves
+    \item \textbf{Use longtables for long content:} If your table or figure is too large, consider using \texttt{longtable} or splitting it
+    \item \textbf{Embrace the float:} Understanding that figures and tables are floats, not fixed elements, is key to \LaTeX{} mastery
+\end{itemize}
+
+\textbf{Remember:} Every \LaTeX{} user has experienced these frustrations. You're not alone! The key is understanding how floats work and using best practices to work with \LaTeX{}'s layout engine rather than fighting against it.
+
+\end{document}

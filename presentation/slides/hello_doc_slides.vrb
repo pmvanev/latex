@@ -1,0 +1,58 @@
+\frametitle{biblatex}
+
+\begin{columns}[T]
+
+% Left column
+\begin{column}{0.48\textwidth}
+
+{\small
+
+\vspace{0.3cm}
+
+\textbf{Example .bib entries:}
+
+\vspace{0.1cm}
+
+{\tiny
+\begin{verbatim}
+@article{einstein1905,
+  author  = {Albert Einstein},
+  title   = {On the Electrodynamics
+             of Moving Bodies},
+  journal = {Annalen der Physik},
+  year    = {1905},
+  volume  = {17},
+  pages   = {891--921}
+}
+
+@book{knuth1984,
+  author    = {Donald E. Knuth},
+  title     = {The TeXbook},
+  publisher = {Addison-Wesley},
+  year      = {1984}
+}
+\end{verbatim}
+}
+}
+
+\end{column}
+
+% Right column
+\begin{column}{0.48\textwidth}
+
+{\small
+\textbf{Usage:}
+
+Use \texttt{\textbackslash cite\{einstein1905\}} to cite a reference. \LaTeX{} automatically formats it and adds it to your bibliography.
+
+\vspace{0.3cm}
+
+\textcolor{textColor}{\textbf{Pro tip:}} Most academic publishers and databases (Google Scholar, IEEE Xplore, ACM Digital Library, arXiv, etc.) provide pre-made \texttt{.bib} entries. Just copy and paste them into your \texttt{.bib} file!
+
+\vspace{0.3cm}
+}
+
+\end{column}
+
+\end{columns}
+

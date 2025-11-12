@@ -1,0 +1,1402 @@
+\documentclass{beamer}
+\usepackage{tikz}
+\usetikzlibrary{shadings}
+\usetikzlibrary{positioning}
+\usetikzlibrary{arrows.meta}
+\usepackage{ragged2e}
+\usepackage{mdframed}
+
+% Define custom colors
+\definecolor{gradientTop}{RGB}{25, 10, 50}       % Very Dark Purple
+\definecolor{gradientBottom}{RGB}{15, 52, 96}    % Dark Navy Blue
+\definecolor{accentGold}{RGB}{218, 165, 32}      % Darker Gold accent
+\definecolor{textColor}{RGB}{100, 149, 237}      % Cornflower Blue
+
+% Add slide numbers on the same line as the title, aligned right
+\setbeamertemplate{frametitle}{
+    \nointerlineskip
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1ex]{frametitle}
+        \hspace*{0.3cm}\insertframetitle
+        \hfill
+        \usebeamercolor[fg]{page number in head/foot}
+        \usebeamerfont{page number in head/foot}
+        \insertframenumber\hspace*{0.3cm}
+    \end{beamercolorbox}
+}
+
+% Remove default navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom title page
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture,overlay]
+        % Gradient background
+        \shade[top color=gradientTop,bottom color=gradientBottom]
+            (current page.north west) rectangle (current page.south east);
+
+        % Decorative circles
+        \fill[white,opacity=0.1] (current page.north east) circle (3cm);
+        \fill[white,opacity=0.1] (current page.south west) circle (4cm);
+        \fill[accentGold,opacity=0.2] ([xshift=-2cm,yshift=-2cm]current page.north east) circle (2cm);
+
+        % Content box
+        \node[text width=0.8\paperwidth,align=center] at (current page.center) {
+            % Title
+            {\usebeamerfont{title}\usebeamercolor[fg]{title}
+            \fontsize{32}{38}\selectfont\bfseries
+            \color{textColor}\inserttitle\par}
+
+            \vspace{1.5cm}
+
+            % Decorative line
+            {\color{accentGold}\rule{0.5\paperwidth}{2pt}}
+
+            \vspace{1cm}
+
+            % Author
+            {\usebeamerfont{author}\fontsize{18}{22}\selectfont
+            \color{textColor}\insertauthor\par}
+
+            \vspace{0.5cm}
+
+            % Date
+            {\usebeamerfont{date}\fontsize{14}{18}\selectfont
+            \color{textColor!80}\insertdate\par}
+        };
+    \end{tikzpicture}
+}
+
+\title{Do I Want to Use \LaTeX{}?}
+\author{Phil VanEvery}
+\date{\today}
+
+\begin{document}
+
+\frame{\titlepage}
+
+% ============================================================================
+% HELLO_DOC TUTORIAL SLIDE
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+\begin{frame}
+\frametitle{The \texttt{hello\_doc.tex} Tutorial}
+
+\textcolor{textColor}{I've created a comprehensive tutorial document: \textcolor{accentGold}{\textbf{\texttt{hello\_doc.tex}}}}
+
+\textcolor{textColor}{It's an \textbf{interactive} \LaTeX{} tutorial that teaches by example.}
+
+\vspace{0.3cm}
+
+\vspace{0.3cm}
+
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{\color{accentGold}What's Inside:}
+\begin{itemize}
+    \item Document structure \& preamble
+    \item Sections, lists, formatting
+    \item Mathematical equations
+    \item Tables \& figures
+    \item TikZ diagrams
+    \item Common gotchas
+    \item Best practices
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{\color{accentGold}How to Use It:}
+\begin{enumerate}
+    \item Read the compiled PDF
+    \item Open the \texttt{.tex} source
+    \item Try the \textcolor{blue!80}{\textbf{EXPERIMENT}} boxes
+    \item Modify \& recompile
+    \item Learn by doing!
+\end{enumerate}
+\end{columns}
+
+\vspace{0.5cm}
+
+\begin{center}
+\textcolor{textColor}{\textbf{35 pages of hands-on learning}}
+\end{center}
+
+\end{frame}
+}
+
+% ============================================================================
+% Section: What is LaTeX?
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!15,bottom color=gradientBottom!15]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}
+\vfill
+\begin{center}
+    {\Huge\textcolor{textColor}{\textbf{What is \LaTeX{}?}}}
+\end{center}
+\vfill
+\end{frame}
+
+}
+
+% ============================================================================
+% WHAT IS LATEX SLIDE
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+\begin{frame}
+\frametitle{What is \LaTeX{}?}
+
+\textcolor{textColor}{A document preparation system for high-quality typesetting, created by Leslie Lamport in 1984.}
+
+\vspace{0.2cm}
+
+\begin{block}{Pronunciation}
+\textbf{``LAY-tek''} or \textbf{``LAH-tek''} (not ``LAY-tecks'') --- The ``X'' is Greek chi ($\chi$)
+\end{block}
+
+\vspace{0.2cm}
+
+\begin{center}
+\textbf{\color{accentGold}Typesetting System:}
+\end{center}
+
+\begin{columns}[c]
+\column{0.8\textwidth}
+\begin{itemize}
+    \item Write in plain text with markup commands
+    \item Separate content from formatting
+    \item Compile to produce beautifully typeset PDF
+\end{itemize}
+\end{columns}
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=2.5cm,
+    box/.style={rectangle, draw, thick, minimum width=2cm, minimum height=1.2cm, align=center, fill=blue!10},
+    arrow/.style={-{Stealth[length=3mm]}, thick}
+]
+    % Nodes
+    \node[box] (texfile) {\texttt{.tex} file\\[1mm]\small \LaTeX{}\\Source Code};
+    \node[box, right=of texfile, fill=orange!20] (compiler) {\LaTeX{}\\Compiler\\[1mm]\small (pdflatex)};
+    \node[box, right=of compiler, fill=green!10] (pdf) {PDF\\Document};
+
+    % Arrows
+    \draw[arrow] (texfile) -- (compiler);
+    \draw[arrow] (compiler) -- (pdf);
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+}
+
+% ============================================================================
+% PROS AND CONS SLIDE
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+\begin{frame}
+\frametitle{Pros and Cons of \LaTeX{}}
+
+\begin{columns}[T]
+\column{0.31\textwidth}
+\textbf{\color{green!70!black}Pros:}
+\begin{itemize}\small
+    \item Version control with Git
+    \item Formatting as code
+    \item Professional typesetting \& equations
+    \item Templates
+\end{itemize}
+
+\column{0.31\textwidth}
+\textbf{\color{green!70!black}Pros (cont.):}
+\begin{itemize}\small
+    \item TikZ diagrams
+    \item LLM assistance
+    \item Professional PDFs
+    \item Cross-platform
+    \item Automatic references
+\end{itemize}
+
+\column{0.31\textwidth}
+\textbf{\color{red!70!black}Cons:}
+\begin{itemize}\small
+    \item Learning curve
+    \item Cryptic compiler errors
+    \item Environment setup
+    \item Tricks \& gotchas
+\end{itemize}
+\end{columns}
+
+\vspace{0.4cm}
+
+\textcolor{textColor}{\footnotesize \justifying \textbf{Bottom line:} While there is a steeper learning curve, modern LLM tools can now assist with and even drive the entire creation of a \LaTeX{} document---generating code, creating diagrams, debugging errors, and compiling the final PDF---all in one place with no copy/pasting between tools required.}
+
+\end{frame}
+}
+
+% Slide 5: How I've Used It
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+\begin{frame}
+\frametitle{How I've Used It}
+
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{itemize}
+    \item \textbf{To write my Thesis} (with Purdue provided template)
+    \item \textbf{To write journal articles} (template provided)
+    \item \textbf{To turn in homework}
+    \item \textbf{To write an STTR proposal}
+    \item \textbf{To write resumes and cover letters} (templates from Overleaf)
+\end{itemize}
+
+\column{0.48\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{../images/spectra.png}
+\end{center}
+\end{columns}
+
+\end{frame}
+}
+
+% ============================================================================
+% Section: LaTeX Document Structure
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!15,bottom color=gradientBottom!15]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}
+\vfill
+\begin{center}
+    {\Huge\textcolor{textColor}{\textbf{\LaTeX{} Document Structure}}}
+\end{center}
+\vfill
+\end{frame}
+
+}
+
+% ============================================================
+% Slide 9: The Preamble
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=-10]
+\frametitle{The Preamble}
+
+\textcolor{textColor}{\small The preamble configures your document before content begins:}
+
+\vspace{0.2cm}
+
+{\tiny
+\begin{verbatim}
+% ============================================================================
+% PREAMBLE - Configuration section
+% ============================================================================
+\documentclass{article}        % or book, report, etc.
+
+% Import packages
+\usepackage{graphicx}          % For images
+\usepackage{amsmath}           % For math equations
+\usepackage{amssymb}           % For math symbols
+\usepackage{tikz}              % For diagrams
+\usetikzlibrary{positioning}   % For relative positioning in TikZ
+\usepackage{longtable}         % For tables spanning multiple pages
+\usepackage[style=numeric, backend=biber]{biblatex}  % For bibliography
+\addbibresource{references.bib}  % Specify bibliography file
+\usepackage{geometry}          % For margins
+\usepackage{fancyhdr}          % For headers/footers
+
+% Configure page style
+\pagestyle{fancy}
+\fancyhead[L]{Left Header}
+\fancyhead[C]{Center Header}
+\fancyhead[R]{Right Header}
+\fancyfoot[C]{\thepage}        % \thepage displays current page number
+
+% Define custom commands
+\newcommand{\authorname}{Your Name}
+\end{verbatim}
+}
+
+\end{frame}
+
+}
+
+% ============================================================
+% Slide 10: Front Matter
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=-10]
+\frametitle{Front Matter}
+
+\textcolor{textColor}{\small The front matter sets up your document's title, author, and navigation:}
+
+\vspace{0.2cm}
+
+\begin{columns}[T]
+
+% Left column - Verbatim code
+\begin{column}{0.38\textwidth}
+{\tiny
+\begin{verbatim}
+% ========================
+% DOCUMENT - Content
+% ========================
+\begin{document}
+
+% Front matter
+\title{Your Document Title}
+\author{\authorname}
+\date{\today}
+\maketitle
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\newpage
+\end{verbatim}
+}
+\end{column}
+
+% Right column - Images
+\begin{column}{0.58\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../images/front_matter_1.png}
+
+\vspace{0.2cm}
+
+\includegraphics[width=\textwidth]{../images/front_matter_2.png}
+
+\vspace{0.2cm}
+
+\includegraphics[width=\textwidth]{../images/front_matter_3.png}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+% ============================================================
+% Slide 11: Body
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=-10]
+\frametitle{Body}
+
+\textcolor{textColor}{\small The body contains your main content, sections, and bibliography:}
+
+\vspace{0.2cm}
+
+\begin{columns}[T]
+
+% Left column - Verbatim code
+\begin{column}{0.38\textwidth}
+{\tiny
+\begin{verbatim}
+% Main content
+\section{Introduction}
+Your content goes here...
+
+You can cite sources like
+this: \cite{key1, key2}
+
+\section{Methods}
+More content...
+
+\section{Results}
+Even more content...
+
+\section{Conclusion}
+Final thoughts...
+
+% Appendices (optional)
+\appendix
+\section{Additional Data}
+Supplementary material...
+
+% Bibliography
+\printbibliography
+
+\end{document}
+\end{verbatim}
+}
+\end{column}
+
+% Right column - Images
+\begin{column}{0.58\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../images/document_1.png}
+
+\vspace{0.2cm}
+
+\includegraphics[width=\textwidth]{../images/document_2.png}
+
+\vspace{0.2cm}
+
+\includegraphics[width=\textwidth]{../images/document_3.png}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+% ============================================================================
+% Section: LaTeX Primitives
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!15,bottom color=gradientBottom!15]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}
+\vfill
+\begin{center}
+    {\Huge\textcolor{textColor}{\textbf{\LaTeX{} Primitives}}}
+\end{center}
+\vfill
+\end{frame}
+
+}
+
+% ============================================================
+% Slide 6: Commands
+% ============================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+\begin{frame}[fragile]
+\frametitle{Commands}
+
+\textbf{\color{textColor}Commands are like function calls}
+\begin{itemize}
+    \item Start with a backslash
+    \item Perform an action
+    \item Can take arguments
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{\color{textColor}Examples:}
+
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Simple commands:}
+\begin{verbatim}
+\LaTeX{}
+\end{verbatim}
+Produces: \LaTeX{}
+
+\vspace{0.3cm}
+
+\textbf{Commands with arguments:}
+\begin{verbatim}
+\textbf{bold text}
+\end{verbatim}
+Produces: \textbf{bold text}
+
+\column{0.48\textwidth}
+\textbf{Commands with optional arguments:}
+\begin{verbatim}
+\section[short]{Long Title}
+\end{verbatim}
+
+\vspace{0.3cm}
+
+\textbf{More examples:}
+\begin{verbatim}
+\textit{italic}
+\underline{underlined}
+\textcolor{red}{colored}
+\end{verbatim}
+
+\end{columns}
+
+\end{frame}
+}
+
+% ============================================================
+% Slide 7: Environments
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+\begin{frame}[fragile]
+\frametitle{Environments}
+
+\textbf{\color{textColor}Environments are like code blocks}
+\begin{itemize}
+    \item Blocks of content with special formatting
+    \item Always come in pairs: \texttt{\textbackslash begin\{name\}} and \texttt{\textbackslash end\{name\}}
+\end{itemize}
+
+\vspace{0.5cm}
+
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Common environments:}
+\begin{itemize}\small
+    \item \texttt{itemize} - bulleted lists
+    \item \texttt{enumerate} - numbered lists
+    \item \texttt{equation} - math equations
+    \item \texttt{figure} - images
+    \item \texttt{table} - tables
+    \item \texttt{center} - centered content
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{Example:}
+\begin{verbatim}
+\begin{itemize}
+  \item First item
+  \item Second item
+  \item Third item
+\end{itemize}
+\end{verbatim}
+
+\end{columns}
+
+\end{frame}
+}
+
+% ============================================================
+% Slide 8: Macros & Custom Environments
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+\begin{frame}[fragile]
+\frametitle{Macros \& Custom Environments}
+
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{\color{textColor}Macros (Custom Commands):}
+\begin{itemize}\small
+    \item Define your own shortcuts
+    \item Like variables or functions
+\end{itemize}
+\begin{verbatim}
+\newcommand{\authorname}
+           {John Doe}
+
+% Use it anywhere:
+\authorname
+\end{verbatim}
+
+\column{0.48\textwidth}
+\textbf{\color{textColor}Custom Environments:}
+\begin{itemize}\small
+    \item Define reusable blocks
+\end{itemize}
+\begin{verbatim}
+\newenvironment{keypoint}
+  {begin code}
+  {end code}
+
+% Use it:
+\begin{keypoint}
+  content
+\end{keypoint}
+\end{verbatim}
+
+\end{columns}
+
+\vspace{0.4cm}
+
+\begin{mdframed}[
+    backgroundcolor=yellow!15,
+    linecolor=orange!70!black,
+    linewidth=2pt,
+    roundcorner=5pt,
+    innertopmargin=10pt,
+    innerbottommargin=10pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt
+]
+\color{orange!70!black}
+\textbf{KEY POINT:} Commands are like functions, environments are like code blocks, and macros are like variables or custom functions you define yourself.
+\end{mdframed}
+
+\end{frame}
+}
+
+% ============================================================================
+% Section: Gotchas
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!15,bottom color=gradientBottom!15]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\setbeamertemplate{frametitle}{}
+
+\begin{frame}
+\vspace*{\fill}
+\begin{center}
+    {\Huge\textcolor{textColor}{\textbf{Gotchas}}}
+\end{center}
+\vspace*{\fill}
+\end{frame}
+
+}
+
+% ============================================================================
+% LaTeX Idiosyncracies
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile]
+\frametitle{LaTeX Idiosyncracies}
+
+\textcolor{textColor}{\small Common gotchas that trip up beginners:}
+
+\vspace{0.3cm}
+
+\begin{columns}[T]
+
+\begin{column}{0.48\textwidth}
+\textcolor{textColor}{\textbf{Quotation Marks}}
+\begin{itemize}
+    \item Use \texttt{``} for opening quotes
+    \item Use \texttt{''} for closing quotes
+    \item Wrong: "This looks bad"
+    \item Right: ``This looks good''
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textcolor{textColor}{\textbf{List Spacing}}
+\begin{itemize}
+    \item Default \LaTeX{} adds too much space between items
+    \item Use \texttt{enumitem} package to reduce spacing:
+\end{itemize}
+{\tiny
+\begin{verbatim}
+\usepackage{enumitem}
+\setlist{itemsep=0pt, parsep=0pt}
+\end{verbatim}
+}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textcolor{textColor}{\textbf{The Backslash Itself}}
+\begin{itemize}
+    \item \texttt{\textbackslash\textbackslash} creates a line break
+    \item Use \texttt{\textbackslash textbackslash} to get: \textbackslash
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textcolor{textColor}{\textbf{Special Characters That Need Escaping}}
+\begin{itemize}
+    \item \texttt{\textbackslash\$} for \$
+    \item \texttt{\textbackslash\%} for \%
+    \item \texttt{\textbackslash\&} for \&
+    \item \texttt{\textbackslash\#} for \#
+    \item \texttt{\textbackslash\_} for \_
+    \item \texttt{\textbackslash\{} and \texttt{\textbackslash\}} for \{ \}
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+% ========================
+% Floating Figures and Tables
+% ========================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=10]
+\frametitle{Floating Figures and Tables}
+
+\textcolor{textColor}{\small \textbf{Float Placement: A Common Headache}}
+
+\vspace{0.15cm}
+
+\begin{columns}[c]
+
+% Left column - First image
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../images/silly_figure_placement.png}
+\end{column}
+
+% Right column - Second and third images stacked
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../images/silly_figure_placement_3.png}
+
+\vspace{0.3cm}
+
+\includegraphics[width=\textwidth]{../images/silly_figure_placement_4.png}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+% ========================
+% Environments & Compiling
+% ========================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=5]
+\frametitle{Environments \& Compiling}
+
+\vspace{0.2cm}
+
+\begin{columns}[T]
+
+% Left column
+\begin{column}{0.48\textwidth}
+
+{\small
+\textcolor{textColor}{\textbf{Environment \& Package Management}}
+\begin{itemize}
+    \item Installing \LaTeX{} distributions (MiKTeX, TeX Live, MacTeX)
+    \item Managing packages and dependencies
+    \item Resolving package conflicts
+    \item Keeping distributions up to date
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textcolor{textColor}{\textbf{Compilers \& Debugging}}
+\begin{itemize}
+    \item Cryptic compiler error messages
+    \item Auxiliary files (.aux, .log, .toc, .bbl, etc.)
+    \item Cleaning build artifacts
+    \item Reading .log files for debugging
+\end{itemize}
+}
+
+\end{column}
+
+% Right column
+\begin{column}{0.48\textwidth}
+
+{\small
+\textcolor{textColor}{\textbf{Multiple Compilation Passes}}
+\begin{itemize}
+    \item First pass: Write labels to .aux file
+    \item Second pass: Resolve references
+    \item For bibliography: pdflatex $\rightarrow$ biber $\rightarrow$ pdflatex $\rightarrow$ pdflatex
+    \item Seeing ``??'' means compile again!
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textcolor{textColor}{\textbf{The Good News:}}
+
+{\small Modern IDEs and editors handle most of these headaches automatically! See the next section for details.}
+}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+% ============================================================================
+% Section: Pro Tips
+% ============================================================================
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!15,bottom color=gradientBottom!15]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\setbeamertemplate{frametitle}{}
+
+\begin{frame}
+\vspace*{\fill}
+\begin{center}
+    {\Huge\textcolor{textColor}{\textbf{Pro Tips}}}
+\end{center}
+\vspace*{\fill}
+\end{frame}
+
+}
+
+% ========================
+% IDEs
+% ========================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}
+\frametitle{IDEs}
+
+\begin{columns}[c]
+
+% Left column
+\begin{column}{0.48\textwidth}
+\centering
+
+\textbf{Overleaf}
+
+\vspace{0.2cm}
+
+\includegraphics[width=\textwidth]{../images/overleaf.png}
+
+\vspace{0.5cm}
+
+\textbf{TeXmaker}
+
+\vspace{0.2cm}
+
+\includegraphics[width=\textwidth]{../images/texmaker.jpeg}
+
+\end{column}
+
+% Right column
+\begin{column}{0.48\textwidth}
+\centering
+
+\textbf{VS Code}
+
+\vspace{0.2cm}
+
+\includegraphics[width=\textwidth]{../images/vscode.png}
+
+\vspace{0.5cm}
+
+\textbf{JetBrains}
+
+\vspace{0.2cm}
+
+\includegraphics[width=\textwidth]{../images/jetbrains_latex.png}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+% ========================
+% Labels and Refs
+% ========================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=5]
+\frametitle{Labels and Refs}
+
+\vspace{0.2cm}
+
+{\small
+\textbf{Never} say ``the figure below'', ``the table above'', ``as shown in the diagram on page 5'', or ``see section 3''. \\
+\textbf{Always} use \texttt{\textbackslash ref} to reference:
+
+\begin{itemize}
+    \item \textbf{Sections:} ``As discussed in Section~\texttt{\textbackslash ref\{sec:intro\}}...''
+    \item \textbf{Figures:} ``Figure~\texttt{\textbackslash ref\{fig:plot\}} shows...''
+    \item \textbf{Tables:} ``The results in Table~\texttt{\textbackslash ref\{tab:data\}} indicate...''
+    \item \textbf{Equations:} ``From Equation~\texttt{\textbackslash ref\{eq:newton\}} we can derive...''
+    \item \textbf{TikZ Diagrams:} ``The architecture in Figure~\texttt{\textbackslash ref\{fig:architecture\}}...''
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textbf{Why this matters:}
+\begin{itemize}
+    \item \LaTeX{} automatically numbers everything and updates references when you add/remove content
+    \item Readers can easily find what you're referring to
+    \item Your document remains correct even if content moves to different pages
+\end{itemize}
+}
+
+\end{frame}
+
+}
+
+% ============================================================
+% Slide: Debugging
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=5]
+\frametitle{Debugging}
+
+\textcolor{textColor}{\small \textbf{Understanding LaTeX's Generated Files}}
+
+\vspace{0.2cm}
+
+{\small
+
+\vspace{0.2cm}
+
+\begin{itemize}
+    \item \textbf{.log} -- Complete compilation log with warnings, errors, package info, and line numbers
+    \item \textbf{.aux} -- Auxiliary file storing cross-references, citations, and counters
+    \item \textbf{.out} -- Hyperref bookmarks and PDF outline information
+    \item \textbf{.toc} -- Table of contents data
+    \item \textbf{.lof} -- List of figures data
+    \item \textbf{.lot} -- List of tables data
+    \item \textbf{.bbl} -- Bibliography data (generated by biber/bibtex)
+    \item \textbf{.nav} -- Beamer navigation information (for presentations)
+    \item \textbf{.synctex.gz} -- Synchronization data for editor-PDF linking
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textcolor{textColor}{\textbf{Pro tip:}} When you encounter compilation errors or unexpected behavior, the \texttt{.log} file contains detailed diagnostic information. Instead of trying to parse these files manually, just feed them to LLMs!
+}
+
+\end{frame}
+
+}
+
+% ========================
+% Section: Fancy Stuff
+% ========================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!15,bottom color=gradientBottom!15]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\setbeamertemplate{frametitle}{}
+
+\begin{frame}
+\vspace*{\fill}
+\begin{center}
+{\Huge \textcolor{textColor}{\textbf{Fancy Stuff}}}
+\end{center}
+\vspace*{\fill}
+\end{frame}
+
+}
+
+% ============================================================
+% Slide: Equations
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=10]
+\frametitle{Equations}
+
+\begin{columns}[T]
+
+% Left column
+\begin{column}{0.48\textwidth}
+{\small
+\textbf{Inline Math:}
+
+Use \texttt{\$...\$} for inline equations:
+
+\vspace{0.1cm}
+
+The quadratic formula is $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+
+\vspace{0.3cm}
+
+\textbf{Display Math:}
+
+Use \texttt{\$\$...\$\$} or \texttt{equation} environment:
+
+\vspace{0.1cm}
+
+$$E = mc^2$$
+
+\vspace{0.2cm}
+
+The \texttt{equation} environment automatically numbers equations.
+
+\vspace{0.3cm}
+
+\textcolor{textColor}{\textbf{Pro tip:} All equation \LaTeX{} generated with LLMs!}
+}
+\end{column}
+
+% Right column
+\begin{column}{0.48\textwidth}
+{\small
+\textbf{Example Equations:}
+
+\vspace{0.2cm}
+
+Euler's identity:
+\begin{equation*}
+e^{i\pi} + 1 = 0
+\end{equation*}
+
+\vspace{0.1cm}
+
+Gradient descent:
+\begin{equation*}
+\theta_{t+1} = \theta_t - \eta \nabla_\theta J(\theta_t)
+\end{equation*}
+
+\vspace{0.1cm}
+
+Schrödinger equation:
+\begin{equation*}
+i\hbar \frac{\partial \Psi}{\partial t} = \hat{H}\Psi
+\end{equation*}
+
+\vspace{0.1cm}
+
+Gaussian integral:
+\begin{equation*}
+\int_{0}^{\infty} e^{-x^2} dx = \frac{\sqrt{\pi}}{2}
+\end{equation*}
+}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+% ============================================================
+% Slide: TikZ
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile,shrink=15]
+\frametitle{TikZ}
+
+{\small
+
+\vspace{0.2cm}
+
+\textcolor{textColor}{\textbf{Pro tip:} All TikZ \LaTeX{} code generated with LLMs!}
+}
+
+\vspace{0.3cm}
+
+\begin{columns}[T]
+
+% Left column - Neural Network
+\begin{column}{0.48\textwidth}
+\centering
+
+\vspace{0.5cm}
+
+{\tiny
+\begin{tikzpicture}[scale=0.5,
+    neuron/.style={circle, draw, fill=orange!30, minimum size=0.6cm},
+    input/.style={circle, draw, fill=green!30, minimum size=0.6cm},
+    output/.style={circle, draw, fill=red!30, minimum size=0.6cm},
+    arrow/.style={->, >=stealth, thin}
+]
+
+% Input layer
+\node[input] (i1) at (0,2) {$x_1$};
+\node[input] (i2) at (0,0) {$x_2$};
+\node[input] (i3) at (0,-2) {$x_3$};
+
+% Hidden layer
+\node[neuron] (h1) at (3,3) {$h_1$};
+\node[neuron] (h2) at (3,1) {$h_2$};
+\node[neuron] (h3) at (3,-1) {$h_3$};
+\node[neuron] (h4) at (3,-3) {$h_4$};
+
+% Output layer
+\node[output] (o1) at (6,1.5) {$y_1$};
+\node[output] (o2) at (6,-0.5) {$y_2$};
+
+% Connections from input to hidden layer
+\foreach \i in {1,2,3} {
+    \foreach \h in {1,2,3,4} {
+        \draw[arrow, gray] (i\i) -- (h\h);
+    }
+}
+
+% Connections from hidden to output layer
+\foreach \h in {1,2,3,4} {
+    \foreach \o in {1,2} {
+        \draw[arrow, gray] (h\h) -- (o\o);
+    }
+}
+
+% Weight labels (examples)
+\node[above, font=\tiny] at (1.5,2.5) {$w_{11}$};
+\node[above, font=\tiny] at (4.5,2.5) {$w'_{11}$};
+
+% Bias labels
+\node[above=0.1cm of h1, font=\tiny] {$b_1$};
+\node[above=0.1cm of o1, font=\tiny] {$b'_1$};
+
+% Layer labels
+\node[below=1.5cm of i2, font=\tiny] {\textbf{Input}};
+\node[below=2.2cm of h2, font=\tiny] {\textbf{Hidden}};
+\node[below=1.5cm of o1, font=\tiny] {\textbf{Output}};
+
+\end{tikzpicture}
+
+\vspace{0.1cm}
+
+\textcolor{textColor}{Densely connected neural network}
+}
+\end{column}
+
+% Right column - System Architecture (vertical)
+\begin{column}{0.48\textwidth}
+\centering
+
+\vspace{0.5cm}
+
+{\tiny
+\begin{tikzpicture}[scale=0.5,
+    box/.style={rectangle, draw, fill=blue!20, text width=2.5cm, text centered, minimum height=1.2cm, rounded corners},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Nodes (vertical layout with more spacing)
+\node[box] (client) at (0,0) {\textbf{Web Client}\\ (Browser)};
+\node[box] (server) at (0,-4) {\textbf{Backend Server}\\ (API)};
+\node[box] (database) at (0,-8) {\textbf{Database}\\ (PostgreSQL)};
+
+% Arrows
+\draw[arrow] (client) -- node[right, font=\tiny] {HTTP Requests} (server);
+\draw[arrow] (server) -- node[left, font=\tiny] {HTTP Responses} (client);
+\draw[arrow] (server) -- node[right, font=\tiny] {SQL Queries} (database);
+\draw[arrow] (database) -- node[left, font=\tiny] {Query Results} (server);
+
+% Labels
+\node[left=0.3cm of client, font=\tiny] {User Interface};
+\node[left=0.3cm of server, font=\tiny] {Business Logic};
+\node[left=0.3cm of database, font=\tiny] {Data Storage};
+
+\end{tikzpicture}
+
+\vspace{0.1cm}
+
+\textcolor{textColor}{Three-tier web architecture}
+}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+% ============================================================
+% Slide: biblatex
+% ============================================================
+
+{
+\setbeamertemplate{background canvas}{
+    \begin{tikzpicture}
+        \fill[top color=gradientTop!20,bottom color=gradientBottom!20]
+            (0,0) rectangle (\paperwidth,\paperheight);
+    \end{tikzpicture}
+}
+
+\begin{frame}[fragile]
+\frametitle{biblatex}
+
+\begin{columns}[T]
+
+% Left column
+\begin{column}{0.48\textwidth}
+
+{\small
+
+\vspace{0.3cm}
+
+\textbf{Example .bib entries:}
+
+\vspace{0.1cm}
+
+{\tiny
+\begin{verbatim}
+@article{einstein1905,
+  author  = {Albert Einstein},
+  title   = {On the Electrodynamics
+             of Moving Bodies},
+  journal = {Annalen der Physik},
+  year    = {1905},
+  volume  = {17},
+  pages   = {891--921}
+}
+
+@book{knuth1984,
+  author    = {Donald E. Knuth},
+  title     = {The TeXbook},
+  publisher = {Addison-Wesley},
+  year      = {1984}
+}
+\end{verbatim}
+}
+}
+
+\end{column}
+
+% Right column
+\begin{column}{0.48\textwidth}
+
+{\small
+\textbf{Usage:}
+
+Use \texttt{\textbackslash cite\{einstein1905\}} to cite a reference. \LaTeX{} automatically formats it and adds it to your bibliography.
+
+\vspace{0.3cm}
+
+\textcolor{textColor}{\textbf{Pro tip:}} Most academic publishers and databases (Google Scholar, IEEE Xplore, ACM Digital Library, arXiv, etc.) provide pre-made \texttt{.bib} entries. Just copy and paste them into your \texttt{.bib} file!
+
+\vspace{0.3cm}
+}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+}
+
+\end{document}
+
